@@ -56,6 +56,7 @@
 * [Loyal Books](https://www.loyalbooks.com/)
 * [⁠By the Fireplace](https://bythefireplace.com/) - Classics
 * [DigiLibraries](https://digilibraries.com/) - Classics
+* [⁠eLibrary](https://elibrary.dev/) - Classics
 * [ExClassics](https://www.exclassics.com/) - Obscure Books
 * [The H.P. Lovecraft Archive](https://www.hplovecraft.com/) - Complete H.P. Lovecraft Writings Archive
 * [sherlock-holm.es](https://sherlock-holm.es/) - Complete Sherlock Holmes Canon
@@ -73,8 +74,6 @@
 * [KuPDF](https://kupdf.net/) - Books
 * [ePDF](https://epdf.pub/), [2](https://epdf.pub/) - Books
 * [PDFCoffee](https://pdfcoffee.com) - Books
-* [PDFCookie](https://pdfcookie.com/) - Books
-* [iDoc](https://idoc.tips/) - Books
 * [AWS S3](https://www.google.com/search?q=site%3As3.amazonaws.com+%3CSearch+term%3E+filetype%3Apdf) - Find PDFs on AWS
 
 ***
@@ -99,9 +98,9 @@
 * ⭐ **[Koodo](https://www.koodoreader.com/)** - Ebook Reader / All Platforms / [GitHub](https://github.com/koodo-reader/koodo-reader)
 * ⭐ **[Sumatra PDF](https://www.sumatrapdfreader.org/free-pdf-reader)** - Ebook & PDF Reader / Windows / [GitHub](https://github.com/sumatrapdfreader/sumatrapdf)
 * [Sioyek](https://sioyek.info/) - PDF Reader / Windows, macOS, Linux / [GitHub](https://github.com/ahrm/sioyek)
-* [Foxit](https://www.foxit.com/pdf-reader/) - PDF Reader / All Platforms / [Features](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/download#wiki_.25BA_software_sites)(search) / [Warning](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/foxit-critical.md)
+* [Foxit](https://www.foxit.com/pdf-reader/) - PDF Reader / All Platforms / [Features](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/download#wiki_.25BA_software_sites) (search) / [Warning](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/foxit-critical.md)
 * [⁠BookOrbit](https://bookorbit.app/) / [GitHub](https://github.com/bookorbit/bookorbit) or [⁠Grimmory](https://grimmory.org/) / [GitHub](https://github.com/grimmory-tools/grimmory) - Ebook Managers / Readers / Self-Hosted
-* [⁠VyseTV](https://vysetv.cc/) - Ebook Reader / Windows, macOS, Linux, Android, iOS / [Discord](https://discord.gg/bbkVHRHnRk) / [GitLab](https://gitlab.com/ayman707-ux/vysetv)
+* [⁠VyseTV](https://vysetv.cc/) - Ebook Reader / Windows, macOS, Linux, Android, iOS / [Discord](https://discord.gg/bbkVHRHnRk) / [GitLab](https://gitlab.com/ayman707-ux/vysetv) / [GitHub](https://github.com/ayman700-UX/VyseTV)
 * [EBook Reader](https://epub-reader.online/) - Ebook Reader / Windows, macOS, Android, iOS
 * [Jane Reader](https://janereader.com/) - Ebook Reader / Windows, macOS
 * [FBReader](https://fbreader.org/) - Ebook Reader / Windows, Android, iOS
@@ -227,7 +226,6 @@
 * [Translated Light Novels](https://rentry.co/FMHYB64#translated-light-novels) - Downloads
 * [⁠jnovels](https://jnovels.com/) - Downloads
 * [MP4DIRECTS](https://mp4directs.com/) - Downloads
-* [⁠Light Novel World](https://lightnovelworld.org/) - Online Reading
 * [Wuxia World](https://wuxiaworld.site/) - Online Reading
 * [Ranobes](https://ranobes.top/) - Online Reading
 * [NovelBuddy](https://novelbuddy.me/) - Online Reading
@@ -249,6 +247,7 @@
 * [WebNovel.com](https://www.webnovel.com/) - Web Novels
 * [Royal Road](https://www.royalroad.com/) - Web Novels
 * [Scribblehub](https://www.scribblehub.com/) - Web Novels
+* [⁠Inkserial](https://inkserial.live/) - Chinese Web Novel Translations
 * [Novels.pl](https://www.novels.pl/) - Novels / Audio Recordings
 * [Baka-Tsuki](https://www.baka-tsuki.org/project/?title=Main_Page) - Novels / Audio Recordings
 * [LN-Crawler-Colab](https://colab.research.google.com/github/HongYue1/LightNovel-Crawler-Colab/blob/main/lightnovel_crawler.ipynb) / [GitHub](https://github.com/HongYue1/LightNovel-Crawler-Colab), [Lightnovel Crawler](https://github.com/dipu-bd/lightnovel-crawler/), [novel-downloader](https://greasyfork.org/en/scripts/406070) or [anime-dl](https://github.com/vrienstudios/anime-dl) - Light Novel Downloaders
@@ -338,7 +337,7 @@
 * [FreeClassicAudiobooks](https://www.freeclassicaudiobooks.com/) - Classic Audiobooks
 * [Storynory](https://www.storynory.com/) - Children Audio Stories
 * [Audiobooks Poetry](https://archive.org/details/audio_bookspoetry) - Audiobooks / Poetry
-* [audiobook-dl](https://github.com/jo1gi/audiobook-dl) or [⁠VyseTV](https://vysetv.cc/) / [Discord](https://discord.gg/bbkVHRHnRk) / [GitLab](https://gitlab.com/ayman707-ux/vysetv) - Audiobook Download Apps
+* [audiobook-dl](https://github.com/jo1gi/audiobook-dl) or [⁠VyseTV](https://vysetv.cc/) / [Discord](https://discord.gg/bbkVHRHnRk) / [GitLab](https://gitlab.com/ayman707-ux/vysetv) / [GitHub](https://github.com/ayman700-UX/VyseTV) - Audiobook Download Apps
 * [AudioBooksBee](https://audiobooksbee.com/) / Requires [Debrid](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/download#wiki_.25BA_debrid_.2F_leeches)
 
 ***
@@ -349,13 +348,14 @@
 * [FullLengthAudiobooks](https://fulllengthaudiobooks.com/)
 * [Mapple](https://mapple.fun/audiobooks)
 * [HotAudioBooks](https://hotaudiobooks.com/)
+* [Parable](https://252537486.xyz/), [2](https://430117728.xyz/), [3](https://028426552.xyz/), [4](https://006947976.xyz/)
 * [BookAudiobook](https://bookaudiobooks.com/)
 * [CozyAudiobooks](https://cozyaudiobooks.com/category/) / Some NSFW
 * [Audiozaic](https://audiozaic.com/)
 * [Audio AZ](https://audioaz.com/)
 * [r/audiobooksonyoutube](https://reddit.com/r/audiobooksonyoutube)
 * [Project Gutenberg](https://www.gutenberg.org/browse/categories/1) or [Lex](https://lex-books.com/) - Historical Fiction / Nonfiction
-* [⁠VyseTV](https://vysetv.cc/) - Audiobook App / Windows, macOS, Linux, Android, iOS / [Discord](https://discord.gg/bbkVHRHnRk) / [GitLab](https://gitlab.com/ayman707-ux/vysetv)
+* [⁠VyseTV](https://vysetv.cc/) - Audiobook App / Windows, macOS, Linux, Android, iOS / [Discord](https://discord.gg/bbkVHRHnRk) / [GitLab](https://gitlab.com/ayman707-ux/vysetv) / [GitHub](https://github.com/ayman700-UX/VyseTV)
 * [Spotify Audiobooks](https://open.spotify.com/artist/1FSWXfsYsosTxjcV9WoLax) - Select Playlists
 
 ***
@@ -381,7 +381,7 @@
 * ⭐ **[Explosm](https://explosm.net/rcg)** - Cyanide & Happiness Webcomics
 * ⭐ **[xkcd](https://xkcd.com/)** or [findxkcd](https://xkcd-search.typesense.org/) - xkcd Webcomics / [Explanations](https://www.explainxkcd.com/wiki/index.php/Main_Page)
 * ⭐ **[Comic CSE](https://cse.google.com/cse?cx=006516753008110874046:p4hgytyrohg)** - Multi-Site Comic Search
-* [Cover](https://frenchfrysoftware.com/cover/), [Comic Library Utilities](https://clucomics.org/) / [GitHub](https://github.com/allaboutduncan/comic-utils), [MComix](https://sourceforge.net/projects/mcomix/), [CBR Reader](https://www.cdisplayex.com/), [Stump](https://www.stumpapp.dev/), [⁠GonVisor](https://www.gonvisor.com/), [comic-book-reader](https://github.com/binarynonsense/comic-book-reader), [OpenComic](https://github.com/ollm/OpenComic) or [YACReader](https://yacreader.com/) - Comic Readers / Managers
+* [Cover](https://frenchfrysoftware.com/cover/), [Comic Library Utilities](https://clucomics.org/) / [GitHub](https://github.com/allaboutduncan/comic-utils), [MComix](https://sourceforge.net/projects/mcomix/), [CBR Reader](https://www.cdisplayex.com/), [Stump](https://www.stumpapp.dev/), [⁠GonVisor](https://www.gonvisor.com/), [comic-book-reader](https://github.com/binarynonsense/comic-book-reader), [OpenComic](https://github.com/ollm/OpenComic) or [YACReader](https://yacreader.com/) / [Discord](https://discord.gg/dA5xABa85j) / [GitHub](https://github.com/YACReader/yacreader) - Comic Readers / Managers
 * [XOXO Comics](https://xoxocomic.com/)
 * [Read Comics Online](https://readcomicsonline.ru/)
 * [OceComic](https://ocecomic.com/)
@@ -397,11 +397,11 @@
 * [The Oatmeal](https://theoatmeal.com/) - Webcomics
 * [Comic Rocket](https://www.comic-rocket.com/) - Webcomics / Some NSFW
 * [Hiveworks Comics](https://www.thehiveworks.com/) - Webcomics
-* [Loading Artist](https://loadingartist.com/) - Webcomics
-* [⁠Comic Studio](https://comic.studio/browse) - Webcomics
+* [Loading Artist](https://loadingartist.com/) - Webcomics / [Discord](https://discord.gg/loadingartist)
+* [⁠Comic Studio](https://comic.studio/browse) - Webcomics / [Discord](https://discord.gg/UCtUShgZSc)
 * [Comic Book Library](http://nv3x2jozywh63fkohn5mwp2d73vasusjixn3im3ueof52fmbjsigw6ad.onion/) - Requires Tor
 * [ComicEater](https://github.com/kanjieater/ComicEater) - Comic Archiving Tools
-* [Comics Downloader](https://github.com/Girbons/comics-downloader), [⁠yoink](https://github.com/Rigil-Kent/yoink-go), [Comic Library Utilities](https://clucomics.org/) / [GitHub](https://github.com/allaboutduncan/comic-utils), [Mylar3](https://github.com/mylar3/mylar3) - Comic Downloaders
+* [Comics Downloader](https://github.com/Girbons/comics-downloader), [⁠yoink](https://github.com/Rigil-Kent/yoink-go), [Comic Library Utilities](https://clucomics.org/) / [GitHub](https://github.com/allaboutduncan/comic-utils), [Mylar3](https://github.com/mylar3/mylar3) or [Manga Downloader](https://mangadownloader.cat/) / [GitHub](https://github.com/elboletaire/manga-downloader) - Comic Downloader Tools
 * [ComicReader](https://comicreader.netlify.app/) or [KThoom](https://github.com/codedread/kthoom) - Online Comic Reader
 * [ComicFury](https://comicfury.com/) - User-Made Comics
 * [Comic Translate](https://github.com/ogkalu2/comic-translate) - Comic Translator
@@ -422,14 +422,14 @@
 * 🌐 **[EverythingMoe](https://everythingmoe.com/section/manga)** - Manga Site Index / [Subreddit](https://www.reddit.com/r/everythingmoe/) / [Discord](https://discord.gg/GuueaDgKdS)
 * 🌐 **[⁠JustIndex](https://justindex.cc/)** - Manga Site Index / [Mirrors](https://projectjust.xyz/) / [Subreddit](https://www.reddit.com/r/ProjectJust) / [Discord](https://discord.gg/P3yqksmGun)
 * 🌐 **[Rawmangaz](https://clarasguide.valeena.workers.dev/Guides/rawmangaz/)** - List of Raw Manga Sites
-* ⭐ **[Kagane](https://kagane.org/)** / [Discord](https://discord.gg/kaganeto)
-* ⭐ **[MangaDot](https://mangadot.net/)**, [2](https://manga.st/), [3](https://mangadot.st/) / [Matrix](https://fuckdm.ca/)
+* ⭐ **[Kagane](https://kagane.org/)**
+* ⭐ **[MangaDot](https://mangadot.net/)**, [2](https://manga.st/), [3](https://mangadot.st/), [4](https://mangadot.to/) / [Matrix](https://fuckdm.ca/)
 * ⭐ **[Weeb Central](https://weebcentral.com/)**
 * ⭐ **[Atsumaru](https://atsu.moe/)** / [Discord](https://discord.gg/Tj4QmEF4uV)
 * ⭐ **[Toonkotsu](https://toonkotsu.com/)**
 * ⭐ **[⁠OniSaga](https://onisaga.com/)**
 * ⭐ **[MangaDex](https://mangadex.org/)** - Account Required / [Downloader](https://mangadex-dl.mansuf.link/) / [Wiki](https://wikidex.tr25.es/) / [Subreddit](https://www.reddit.com/r/mangadex/) / [Discord](https://discord.gg/mangadex)
-* ⭐ **[⁠Comix](https://comix.to/)**, [2](https://comix.ws/) / [Subreddit](https://reddit.com/r/comix) / [Discord](https://discord.com/invite/kZgWWHUj22)
+* ⭐ **[⁠Comix](https://comix.to/)**, [2](https://comix.ws/) / [Discord](https://discord.com/invite/kZgWWHUj22)
 * ⭐ **[Nyaa Manga / LNs](https://nyaa.si/?f=0&c=3_0&q=)** - Torrents
 * [MangaFire](https://mangafire.to/) / [Subreddit](https://www.reddit.com/r/Mangafire/) / [Discord](https://discord.com/invite/KRQQKzQ6CS)
 * [MangaNato](https://www.manganato.gg/), [2](https://www.nelomanga.net/), [3](https://www.mangakakalot.gg), [4](https://www.natomanga.com/) / [Discord](https://discord.gg/Qhz84GGvE9)
@@ -445,7 +445,7 @@
 * [MangaHere](https://www.mangahere.cc/) or [MangaFox](https://fanfox.net/)
 * [⁠Mangastash](https://mangastash.org/)
 * [⁠JustManga](https://justmanga.cc/) / [Mirrors](https://projectjust.xyz/) / [Subreddit](https://www.reddit.com/r/ProjectJust) / [Discord](https://discord.gg/P3yqksmGun)
-* [Rive Manga](https://www.rivestream.app/manga), [2](https://rivestream.ru/manga) / [Status](https://rentry.co/rivestream) / [Discord](https://discord.gg/6xJmJja8fV)
+* [Rive](https://www.rivestream.app/manga), [2](https://rivestream.st/manga), [3](https://rivestream.pro/manga), [4](https://rivestream.cz/manga) - Korean Drama / TV / Movies / [Status](https://rentry.co/rivestream)
 * [MangaTown](https://www.mangatown.com/)
 * [All Manga](https://allmanga.to/) or [MKissa](https://mkissa.to/) / [Discord](https://discord.com/invite/6nce6cyJyM)
 * [The Manga Library](https://rentry.co/FMHYB64#the-manga-library)
@@ -477,12 +477,12 @@
 * [Adolla](https://github.com/AdollaApp/Adolla) - Manga Reader
 * [OpenComic](https://github.com/ollm/OpenComic) - Manga Reader
 * [Manga-Organizer](https://gitgud.io/Nagru/Manga-Organizer) - Manga Reader
-* [⁠VyseTV](https://vysetv.cc/) - Manga Reader / [Discord](https://discord.gg/bbkVHRHnRk) / [GitLab](https://gitlab.com/ayman707-ux/vysetv)
+* [⁠VyseTV](https://vysetv.cc/) - Manga Reader / [Discord](https://discord.gg/bbkVHRHnRk) / [GitLab](https://gitlab.com/ayman707-ux/vysetv) / [GitHub](https://github.com/ayman700-UX/VyseTV)
 * [MangaOnlineViewer](https://github.com/TagoDR/MangaOnlineViewer) - Manga Reader
 * [LANraragi](https://github.com/Difegue/LANraragi) - Manga Reader
 * [Unyo](https://github.com/K3vinb5/Unyo) - Manga Reader
 * [Manga-Manager](https://github.com/MangaManagerORG/Manga-Manager) - Manga Manager
-* [Comics Downloader](https://github.com/Girbons/comics-downloader), [work_crawler](https://github.com/kanasimi/work_crawler/blob/master/document/README.en-US.md), [HDoujinDownloader](https://github.com/HDoujinDownloader/HDoujinDownloader), [FMD2](https://github.com/dazedcat19/FMD2) or [anime-dl](https://github.com/vrienstudios/anime-dl) - Manga Download Tools
+* [Comics Downloader](https://github.com/Girbons/comics-downloader), [work_crawler](https://github.com/kanasimi/work_crawler/blob/master/document/README.en-US.md), [HDoujinDownloader](https://github.com/HDoujinDownloader/HDoujinDownloader), [Manga Downloader](https://mangadownloader.cat/) / [GitHub](https://github.com/elboletaire/manga-downloader), [FMD2](https://github.com/dazedcat19/FMD2) or [anime-dl](https://github.com/vrienstudios/anime-dl) - Manga Download Tools
 * [BallonsTranslator](https://github.com/dmMaze/BallonsTranslator/blob/master/README_EN.md), [Koharu](https://koharu.rs/) / [GitHub](https://github.com/koharu-rs/koharu), [Cotrans](https://cotrans.touhou.ai/) or [Scanlate](https://scanlate.io/) - Manga Translators
 * [Seanime](https://seanime.app/) / [Discord](https://discord.com/invite/3AuhRGqUqh), [KavitaReader](https://www.kavitareader.com/), [Komga](https://komga.org/) / [GitHub](https://github.com/gotson/komga) / [Discord](https://discord.gg/TdRpkDu) or [atsumeru](https://atsumeru.xyz/) - Self-Hosted Manga Readers
 * [Webcomic Reader](https://openuserjs.org/scripts/anka-213/Webcomic_Reader) - Preloads Images, Remembers Progress and Keyboard Support
@@ -765,8 +765,8 @@
 * 🌐 **[Manuals & Schematics](https://redd.it/nlw3er)**, [SafeManuals](https://safe-manuals.com/), [Manuzoid](https://manuzoid.com/), [manualzz](https://manualzz.com/), [ManualsNet](https://manualsnet.com/), [manua.ls](https://www.manua.ls/) or [ManualsLib](https://www.manualslib.com/) - Manual Directories
 * ↪️ **[Vehicles Manuals](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/misc#wiki_.25BA_vehicle)** - Vehicle Repair & Owner Manuals
 * ⭐ **[RepairWiki](https://repair.wiki/)** - Repair Articles
+* ⭐ **[iFixIt](https://www.ifixit.com/)** - Repair Manuals
 * [ManualLib](https://www.manuallib.com/) or [Manuals+](https://manuals.plus/) - Manual Search
-* [iFixIt](https://www.ifixit.com/) - Repair Manuals
 * [Restarters](https://wiki.restarters.net/) - Device Repair Wiki / Guides
 * [WonderHowTo](https://www.wonderhowto.com/) - Tech How-Tos
 * [Manned.org](https://manned.org/) - Operating System Manuals
@@ -783,9 +783,7 @@
 * ⭐ **[TheFreeLibrary](https://www.thefreelibrary.com/)** - Articles
 * ⭐ **[Nexus Search](https://t.me/nexus_search/214)**, [2](https://t.me/libgen_scihub_science_nexus_bot) - Science / Articles
 * [Heystacks](https://heystacks.com/) - Public Google Docs
-* [IDoc](https://idoc.pub/) - Document Search
 * [Higher Intellect](https://preterhuman.net/) - Document Search
-* [qDoc](https://idoc.tips/) - Document Search
 * [PDFHost](https://pdfhost.io/) - Document Search
 * [DOKU.PUB](https://doku.pub/) - Science / Articles
 * [Academic Journals](https://academicjournals.org/) - Science / Articles
@@ -911,7 +909,7 @@
 # ► Book Tracking / Databases
 
 * ⭐ **[StoryGraph](https://www.thestorygraph.com/)** - Reading Tracker / Detailed Statistics / Mood-Based Recommendations
-* ⭐ **[Hardcover](https://hardcover.app/)** - Book Tracking / Reviews / Recommendations / [KOReader Plugin](https://github.com/billiam/hardcoverapp.koplugin) / [Discord](https://discord.com/invite/hardcover)
+* ⭐ **[Hardcover](https://hardcover.app/)** - Book Tracking / Reviews / Recommendations / [KOReader Plugin](https://github.com/billiam/hardcoverapp.koplugin)
 * ⭐ **[Goodreads](https://www.goodreads.com/)** - Book Tracking / Reviews / Reading Lists / Recommendations / [Frontend](https://biblioreads.eu.org/)
 * ⭐ **[LibraryThing](https://www.librarything.com/)** - Personal Library Cataloguing / Reviews / Recommendations / [Talpa Search](https://www.talpasearch.com/)
 * ⭐ **[Open Library](https://openlibrary.org/)** - Open Bibliographic Database / Editions / Reading Lists / [API](https://openlibrary.org/developers/api)
@@ -949,10 +947,14 @@
 ## ▷ Comic Tracking / Databases
 
 * ⭐ **[LeagueOfComicGeeks](https://leagueofcomicgeeks.com/)** - Comic Tracking / Database / Releases
+* ⭐ **[Comic Book Reading Orders](https://comicbookreadingorders.com/)** - Comic Book Reading Orders
 * [Omnibus Tracker](https://omnibusreaders.com/) - Comic Tracking / Database / Releases / Sales Tracking / [Discord](https://discord.gg/8N3sgZbV5H)
 * [⁠VerseDb](https://versedb.com/) - Comic Tracking / Database / Releases / [Discord](https://discord.gg/mbtqVH8R9n)
 * [⁠Comic Vine](https://comicvine.gamespot.com/) - Comic Database / Forum
 * [⁠Grand Comics Database](https://www.comics.org/) - Comic Database
+* [DC Media List](https://docs.google.com/spreadsheets/d/1znGm7MswCG0yuRHSvyHDUuIdeNSS7DP-yWOEqKYTAIY/) - Full DC Media List (1935-2024)
+* [⁠Uncanny X-Men](https://uncannyxmen.net/) - X-Men Comics Database + Summaries
+* [⁠Mighty Avengers](https://mightyavengers.net/) - Avengers Comics Database + Summaries
 * [The Webcomic List](https://www.thewebcomiclist.com/) - Webcomic Database / Release Tracker
 * [piperka](https://piperka.net/) - Webcomic Database / Release Tracker
 * [Mad Cover Site](https://madcoversite.com/) - MAD Magazine History Archive
@@ -966,6 +968,7 @@
 * ⭐ **[MangaBaka](https://mangabaka.org/)** - Multi-Site Aggregator for Manga / Manhwa / Manhua / OEL / Light Novels w/ Tracking & Database / [Discord](https://mangabaka.org/discord)
 * ⭐ **[Novel Updates](https://www.novelupdates.com/)** or [⁠RanobeDB](https://ranobedb.org/) - Light Novel Tracking / Databases
 * [MangaUpdates](https://www.mangaupdates.com/) - Manga Tracking
+* [⁠Taizen](https://taizen.moe/) - Manga Database / [Discord](https://discord.gg/2tM4SUqsRH)
 
 ***
 
@@ -1007,11 +1010,9 @@
 ## ▷ Comic Recommendations
 
 * ⭐ **[ComicBookRoundup](https://comicbookroundup.com/)** - Comic Rating Aggregator ⁠
-* ⭐ **[Comic Book Reading Orders](https://comicbookreadingorders.com/)** - Comic Book Reading Orders
 * [r/Marvel Recommended](https://www.reddit.com/r/Marvel/wiki/faq) - Marvel Comic Recommendations
 * [ComicBookCanon](https://www.comicbookcanon.com/) - Comics Top Lists
 * [r/DCcomics Recommended](https://www.reddit.com/r/DCcomics/wiki/recommended) - DC Comic Recommendations
-* [DC Media List](https://docs.google.com/spreadsheets/d/1znGm7MswCG0yuRHSvyHDUuIdeNSS7DP-yWOEqKYTAIY/) - Full DC Media List (1935-2024)
 
 ***
 
