@@ -34,6 +34,8 @@
   --color-brand-blue: var(--brand-blue);
   --color-brand-cyan: var(--brand-cyan);
   --color-brand-purple: var(--brand-purple);
+  --color-overlay: var(--overlay);
+  --color-header: var(--header);
 }
 
 :root {
@@ -44,7 +46,7 @@
   --card-foreground: oklch(0.16 0.02 130);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.16 0.02 130);
-  --primary: oklch(0.68 0.22 128);
+  --primary: oklch(0.46 0.14 128);
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.94 0.012 130);
   --secondary-foreground: oklch(0.2 0.02 130);
@@ -61,6 +63,8 @@
   --brand-blue: oklch(0.6 0.2 125);
   --brand-cyan: oklch(0.62 0.2 130);
   --brand-purple: oklch(0.55 0.2 130);
+  --overlay: oklch(0.08 0 0 / 0.65);
+  --header: oklch(0.975 0.01 130 / 0.96);
 }
 
 .dark {
@@ -87,6 +91,7 @@
   --brand-blue: oklch(0.85 0.2 125);
   --brand-cyan: oklch(0.88 0.22 130);
   --brand-purple: oklch(0.75 0.22 130);
+  --header: oklch(0.12 0.012 130 / 0.96);
   color-scheme: dark;
 }
 
@@ -113,6 +118,20 @@
     color: var(--color-foreground);
     -webkit-font-smoothing: antialiased;
   }
+  * { letter-spacing: 0 !important; }
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+  .prose-fmhy { overflow-wrap: anywhere; font-size: 0.9375rem; line-height: 1.7; }
+  .prose-fmhy li > a { display: inline; }
+  .prose-fmhy pre { max-width: 100%; overflow-x: auto; padding: 1rem; background: var(--muted); border-radius: var(--radius); }
+  .prose-fmhy table { display: block; overflow-x: auto; max-width: 100%; }
+  .prose-fmhy img { max-width: 100%; height: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
 }
 
 @layer utilities {
@@ -133,9 +152,10 @@
   }
 
   .icon-invert {
-    filter: brightness(0) invert(1);
+    filter: brightness(0);
     opacity: 0.9;
   }
+  .dark .icon-invert { filter: brightness(0) invert(1); }
 
   .fracture-title {
     position: relative;
@@ -151,7 +171,7 @@
     z-index: 10;
     color: var(--foreground);
     display: inline-block;
-    text-shadow: 0 0 24px color-mix(in oklab, var(--foreground) 22%, transparent);
+    text-shadow: none;
     transition:
       transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
       letter-spacing 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -168,7 +188,7 @@
     z-index: 10;
     color: var(--primary);
     display: inline-block;
-    animation: ft-breathe 4.5s ease-in-out infinite;
+    animation: none;
     transition:
       transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
       text-shadow 0.4s ease-out,

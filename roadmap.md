@@ -13,3 +13,10 @@
 - [x] Add keyboard dismissal, focus, and dialog semantics to the encoded-link pop-up.
 - [x] Apply the saved theme before first paint.
 - [x] Run final regression checks for all fixes.
+
+# Approved usability and UI improvements
+- [ ] Add search-first home and accessible shared navigation/search.
+- [ ] Add full-directory paging, searchable categories, and clear Browse states.
+- [ ] Improve AI result readability, controls, and phone keyboard layout.
+- [ ] Add mobile wiki contents and consistent light/dark styling.
+- [ ] Verify desktop/mobile flows, error states, and AI regressions.
