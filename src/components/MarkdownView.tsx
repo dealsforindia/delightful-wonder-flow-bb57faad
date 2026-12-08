@@ -55,6 +55,7 @@ export function TableOfContents({ source, mobile = false }: { source: string; mo
 
   useEffect(() => {
     const collect = () => {
+      setActive("");
       const hs = Array.from(navRef.current?.closest(".wiki-page")?.querySelectorAll<HTMLHeadingElement>(".prose-fmhy h2, .prose-fmhy h3") ?? []);
       setItems(hs.map((h) => ({ id: h.id, text: h.textContent || "", level: h.tagName === "H2" ? 2 : 3 })));
     };

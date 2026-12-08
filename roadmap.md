@@ -15,8 +15,8 @@
 - [x] Run final regression checks for all fixes.
 
 # Approved usability and UI improvements
-- [ ] Add search-first home and accessible shared navigation/search.
-- [ ] Add full-directory paging, searchable categories, and clear Browse states.
-- [ ] Improve AI result readability, controls, and phone keyboard layout.
-- [ ] Add mobile wiki contents and consistent light/dark styling.
-- [ ] Verify desktop/mobile flows, error states, and AI regressions.
+- [x] Add search-first home and accessible shared navigation/search.
+- [x] Add full-directory paging, searchable categories, and clear Browse states.
+- [x] Improve AI result readability, controls, and phone keyboard layout.
+- [x] Add mobile wiki contents and consistent light/dark styling.
+- [x] Verify desktop/mobile flows, error states, and AI regressions (14 tests; real roadmap returned five steps; one tool-search reply ended with a service error after showing results).

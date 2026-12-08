@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { FmhyLayout } from "@/components/FmhyLayout";
 import { Button } from "@/components/ui/button";
 import { MarkdownView } from "@/components/MarkdownView";
-import { Brain, MessageSquare, Pin, RefreshCw, Search, Map, Sparkles, Loader2, LayoutGrid, BookOpen, Send, Square, ArrowDown, Plus, Check } from "lucide-react";
+import { Brain, MessageSquare, Pin, RefreshCw, Search, Map, Sparkles, Loader2, LayoutGrid, BookOpen, Send, Square, ArrowDown, Plus, Check, ExternalLink, X } from "lucide-react";
 
 type AiSearchParams = { q?: string; mode?: "search" | "roadmap" };
 
@@ -90,6 +90,20 @@ function AiRoute() {
   const [memory, setMemory] = useState<string[]>([]);
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const workspaceRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const resize = () => {
+      const node = workspaceRef.current;
+      if (!node) return;
+      const available = (viewport?.height ?? window.innerHeight) - Math.max(0, node.getBoundingClientRect().top) - 12;
+      node.style.height = `${Math.max(240, available)}px`;
+    };
+    resize();
+    viewport?.addEventListener("resize", resize);
+    window.addEventListener("resize", resize);
+    return () => { viewport?.removeEventListener("resize", resize); window.removeEventListener("resize", resize); };
+  }, []);
   const rememberedCalls = useRef(new Set<string>());
 
   const [mode, setMode] = useState<"auto" | "search" | "roadmap">(search.mode ?? "auto");
@@ -226,12 +240,12 @@ function AiRoute() {
   const examples = mode === "roadmap" ? ROADMAP_EXAMPLES : SEARCH_EXAMPLES;
 
   return (
-    <FmhyLayout>
-      <div className="max-w-3xl mx-auto flex flex-col h-[calc(100dvh-8rem)] min-h-[420px]">
-        <div className="flex items-start justify-between gap-3 pb-3 border-b border-border">
+    <FmhyLayout workspace>
+      <div ref={workspaceRef} className="max-w-3xl mx-auto flex flex-col h-[calc(100dvh-6rem)] min-h-0">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 pb-3 border-b border-border shrink-0">
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-[11px] sm:text-xs text-muted-foreground truncate">
-              <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-primary animate-pulse shadow-[0_0_10px_-2px_var(--primary)]" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" />
               <span className="truncate">Unlocked · Tools & workflows</span>
             </div>
             <h1 className="mt-1 text-lg sm:text-2xl font-extrabold tracking-tight">
@@ -244,7 +258,7 @@ function AiRoute() {
                 onClick={() => { setStopped(false); setFollowLatest(true); void regenerate(); }}
                 title="Regenerate last answer"
                 aria-label="Regenerate last answer"
-                className="h-9 w-9 grid place-items-center rounded-lg border border-border text-muted-foreground hover:bg-accent"
+                className="h-11 w-11 grid place-items-center rounded-lg border border-border text-muted-foreground hover:bg-accent"
               >
                 <RefreshCw className="h-4 w-4" />
               </Button>
@@ -252,10 +266,11 @@ function AiRoute() {
             {messages.length > 0 && (
               <Button variant="ghost"
                 onClick={reset}
+                aria-label="New conversation" title="New conversation"
                 disabled={busy}
-                className="text-xs px-2.5 h-9 rounded-lg border border-border hover:bg-accent shrink-0"
+                className="text-xs px-2.5 h-11 rounded-lg border border-border hover:bg-accent shrink-0"
               >
-                <Plus className="h-4 w-4" /> New
+                <Plus className="h-4 w-4" /><span className="hidden sm:inline">New</span>
               </Button>
             )}
           </div>
@@ -263,7 +278,8 @@ function AiRoute() {
 
 
         {memory.length > 0 && (
-          <div className="mt-3 rounded-lg border border-border bg-muted/40 p-2.5 text-xs">
+          <details className="mt-2 shrink-0 text-xs">
+            <summary className="cursor-pointer text-muted-foreground py-2">Remembered preferences ({memory.length})</summary>
             <div className="flex items-center justify-between mb-1.5">
               <span className="uppercase tracking-widest text-[10px] text-muted-foreground inline-flex items-center gap-1">
                 <Brain className="h-3 w-3" /> Remembering about you
@@ -283,15 +299,15 @@ function AiRoute() {
                     title="Click to forget"
                     className="px-2 py-0.5 rounded-full bg-background border border-border hover:border-destructive hover:text-destructive transition"
                   >
-                    {f} ✕
+                    {f} <X className="h-3 w-3" />
                   </Button>
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         )}
 
-        <div className="flex items-center gap-1.5 pt-3 pb-1 overflow-x-auto scrollbar-hide">
+        <div className="grid grid-cols-3 gap-1 pt-3 pb-1 shrink-0">
           {([
             ["auto", "Auto", "Let AI decide", Sparkles],
             ["search", "Find tools", "Find tools", Search],
@@ -306,9 +322,9 @@ function AiRoute() {
                 aria-pressed={active}
                 disabled={busy}
                 title={hint}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap transition inline-flex items-center gap-1.5 ${
+                className={`h-10 px-1 sm:px-3 py-1.5 rounded-md text-xs font-medium border whitespace-nowrap transition inline-flex items-center gap-1.5 ${
                   active
-                    ? "bg-primary/15 border-primary/50 text-primary shadow-[0_0_14px_-6px_var(--primary)]"
+                    ? "bg-accent border-primary/50 text-foreground"
                     : "border-border text-muted-foreground hover:bg-accent"
                 }`}
               >
@@ -330,7 +346,7 @@ function AiRoute() {
                     key={ex}
                     onClick={() => { setInput(ex); composerRef.current?.focus(); }}
                     disabled={!restored}
-                    className="px-2.5 py-1 text-xs rounded-full border border-border hover:bg-accent hover:border-primary/40 text-muted-foreground text-left transition"
+                    className="h-auto min-h-11 whitespace-normal px-3 py-2 text-sm rounded-md border border-border hover:bg-accent hover:border-primary/40 text-muted-foreground text-left transition"
                   >
                     {ex}
                   </Button>
@@ -354,7 +370,8 @@ function AiRoute() {
 
           {error && (
             <div role="alert" className="p-3 rounded-lg border border-destructive/40 bg-destructive/10 text-sm text-destructive">
-              {error.message || "Something went wrong"}
+              <p>{error.message || "Something went wrong"}</p>
+              <Button variant="outline" size="sm" className="mt-3" onClick={() => { clearError(); setStopped(false); setFollowLatest(true); void regenerate(); }}><RefreshCw />Retry reply</Button>
             </div>
           )}
         </div>
@@ -366,7 +383,7 @@ function AiRoute() {
           }}><ArrowDown /> Latest reply</Button>
         )}
 
-        <form onSubmit={submit} className="pt-3 border-t border-border pb-[env(safe-area-inset-bottom)]">
+        <form onSubmit={submit} className="pt-3 border-t border-border pb-[env(safe-area-inset-bottom)] shrink-0">
           <div className="flex gap-2 items-end">
             <textarea
               ref={composerRef}
@@ -381,7 +398,7 @@ function AiRoute() {
               rows={Math.min(6, Math.max(1, input.split("\n").length))}
               placeholder="What do you want to do?"
               aria-label="Your request"
-              className="flex-1 min-w-0 min-h-[44px] max-h-40 px-4 py-2.5 rounded-xl bg-muted border border-border resize-none focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary text-sm"
+              className="flex-1 min-w-0 min-h-[44px] max-h-40 px-4 py-2.5 rounded-xl bg-card border border-border resize-none focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary text-sm"
             />
             {busy ? (
               <Button variant="ghost"
@@ -397,7 +414,7 @@ function AiRoute() {
               <Button variant="ghost"
                 type="submit"
                 disabled={!restored || busy || input.trim().length < 2}
-                className="h-11 w-11 grid place-items-center rounded-xl bg-primary text-primary-foreground disabled:opacity-50 shrink-0 shadow-[0_0_18px_-8px_var(--primary)] hover:brightness-110"
+                className="h-11 w-11 grid place-items-center rounded-xl bg-primary text-primary-foreground disabled:opacity-50 shrink-0 hover:bg-primary/90"
                 title="Send"
                 aria-label="Send message"
               >
@@ -416,8 +433,8 @@ function MessageView({ message, active, onAskAbout }: { message: UIMessage; acti
 
   if (isUser) {
     return (
-      <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-2xl rounded-br-md px-4 py-2.5 bg-primary text-primary-foreground text-sm whitespace-pre-wrap break-words shadow-[0_0_20px_-10px_var(--primary)]">
+      <div className="flex justify-end min-w-0">
+        <div className="max-w-[90%] min-w-0 rounded-lg px-4 py-2.5 bg-primary text-primary-foreground text-sm whitespace-pre-wrap break-words">
           {textOf(message)}
         </div>
       </div>
@@ -466,7 +483,7 @@ function MessageView({ message, active, onAskAbout }: { message: UIMessage; acti
             );
           }
           if (state === "output-available") {
-            return <ToolResultCard key={idx} name={name} output={p.output} />;
+            return <ToolResultCard key={idx} name={name} output={p.output} onAskAbout={onAskAbout} />;
           }
           if (state === "output-error") {
             return (
@@ -480,7 +497,7 @@ function MessageView({ message, active, onAskAbout }: { message: UIMessage; acti
       })}
 
       {text && (
-        <div className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex gap-1.5">
+        <div className="flex gap-1.5">
           <Button variant="ghost"
             onClick={() => onAskAbout(text)}
             className="text-[11px] px-2 py-1 rounded-md border border-border hover:bg-accent hover:border-primary/40 text-muted-foreground inline-flex items-center gap-1"
@@ -513,11 +530,11 @@ function ReasoningBlock({ text }: { text: string }) {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function ToolResultCard({ name, output }: { name: string; output: any }) {
-  if (name === "search_tools") return <SearchCard output={output} />;
-  if (name === "build_roadmap") return <RoadmapCardView output={output} />;
+function ToolResultCard({ name, output, onAskAbout }: { name: string; output: any; onAskAbout: (text: string) => void }) {
+  if (name === "search_tools") return <SearchCard output={output} onAskAbout={onAskAbout} />;
+  if (name === "build_roadmap") return <RoadmapCardView output={output} onAskAbout={onAskAbout} />;
   if (name === "list_categories") return <CategoriesCard output={output} />;
-  if (name === "browse_category") return <BrowseCard output={output} />;
+  if (name === "browse_category") return <BrowseCard output={output} onAskAbout={onAskAbout} />;
   if (name === "compare_tools") return <CompareCard output={output} />;
   if (name === "remember_user") {
     return (
@@ -531,42 +548,44 @@ function ToolResultCard({ name, output }: { name: string; output: any }) {
 
 type ToolRow = { i: number; name: string; url: string; category: string; section: string; why?: string };
 
-function SearchCard({ output }: { output: { query: string; results: ToolRow[] } }) {
+function SearchCard({ output, onAskAbout }: { output: { query: string; results: ToolRow[] }; onAskAbout: (text: string) => void }) {
   const { results, query } = output;
   if (!results?.length) return <div className="text-xs text-muted-foreground italic">No matches for "{query}".</div>;
   return (
-    <div className="rounded-xl border border-border overflow-hidden">
-      <div className="px-3 py-2 text-[11px] uppercase tracking-widest text-muted-foreground bg-muted/60 inline-flex items-center gap-1.5">
+    <div className="border-y border-border min-w-0">
+      <div className="px-3 py-2 text-[11px] uppercase tracking-widest text-muted-foreground bg-muted/40 flex items-start gap-1.5 break-words">
         <Search className="h-3.5 w-3.5" /> Found {results.length} for "{query}"
       </div>
       <ul className="divide-y divide-border">
-        {results.map((r) => <ToolRowLi key={r.i} r={r} />)}
+        {results.map((r) => <ToolRowLi key={r.i} r={r} onAskAbout={onAskAbout} />)}
       </ul>
     </div>
   );
 }
 
-function ToolRowLi({ r }: { r: ToolRow }) {
+function ToolRowLi({ r, onAskAbout }: { r: ToolRow; onAskAbout: (text: string) => void }) {
+  let domain = r.url;
+  try { domain = new URL(r.url).hostname.replace(/^www\./, ""); } catch { /* Keep original URL. */ }
   return (
-    <li>
-      <a href={r.url} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 p-3 hover:bg-accent/40 transition-colors">
-        <span className="min-w-0 flex-1">
-          <span className="flex items-baseline gap-2 flex-wrap">
-            <span className="font-medium text-sm">{r.name}</span>
-            <span className="text-[11px] text-muted-foreground">{r.section}</span>
-          </span>
-          <span className="block text-[11px] text-primary/80 break-all mt-0.5">{r.url}</span>
-          {r.why && <span className="block text-[11px] text-muted-foreground italic mt-0.5 break-words">{r.why}</span>}
-        </span>
-        <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-muted text-muted-foreground shrink-0">
-          {r.category}
-        </span>
-      </a>
+    <li className="py-4 min-w-0">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 items-start">
+        <div className="min-w-0">
+          <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-sm text-primary hover:underline break-words">{r.name}</a>
+          <p className="text-xs text-muted-foreground mt-1 break-words">{domain} · {r.category}</p>
+        </div>
+        <Button variant="outline" size="icon" asChild><a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${r.name}`} title={`Open ${r.name}`}><ExternalLink /></a></Button>
+      </div>
+      {r.why && <p className="text-sm text-muted-foreground leading-6 mt-2 break-words">{r.why}</p>}
+      <div className="mt-2 flex flex-wrap gap-2 items-center">
+        <span className="text-xs text-muted-foreground break-words">{r.section}</span>
+        <Button variant="ghost" size="sm" className="text-xs h-9 text-muted-foreground" onClick={() => onAskAbout(`Tell me more about ${r.name}: ${r.url}`)}><Pin />Ask about this</Button>
+      </div>
     </li>
   );
 }
 
-function RoadmapCardView({ output }: {
+function RoadmapCardView({ output, onAskAbout }: {
+  onAskAbout: (text: string) => void;
   output: {
     goal: string; title: string; totalMinutes: number;
     steps: Array<{ i: number; name: string; url: string; category: string; section: string; action: string; output: string; why: string; estMinutes: number }>;
@@ -574,12 +593,13 @@ function RoadmapCardView({ output }: {
 }) {
   const { title, totalMinutes, steps, goal } = output;
   const [completed, setCompleted] = useState<Set<number>>(new Set());
+  const currentStep = steps?.findIndex((_, i) => !completed.has(i)) ?? -1;
   if (!steps?.length) return <p className="text-sm text-muted-foreground">No reliable roadmap found for this goal. Add a specific outcome or constraint.</p>;
   return (
-    <div className="rounded-xl border border-border overflow-hidden">
-      <div className="px-3 py-2 bg-muted/60 flex items-baseline justify-between gap-2 flex-wrap">
+    <div className="border-y border-border min-w-0">
+      <div className="py-3 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-2">
         <div>
-          <div className="text-[11px] uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5">
+          <div className="text-xs text-muted-foreground flex items-start gap-1.5 break-words">
             <Map className="h-3.5 w-3.5" /> Roadmap · {goal}
           </div>
           <div className="font-semibold text-sm mt-0.5">{title}</div>
@@ -588,9 +608,9 @@ function RoadmapCardView({ output }: {
       </div>
       <ol className="divide-y divide-border">
         {steps.map((s, i) => (
-          <li key={`${s.i}-${i}`} className="p-3 flex gap-3">
+          <li key={`${s.i}-${i}`} className={`py-4 flex gap-3 ${i === currentStep ? "bg-accent/30" : ""}`}>
             <Button variant={completed.has(i) ? "default" : "outline"} size="icon"
-              className="h-8 w-8 shrink-0 text-xs" aria-label={`Mark step ${i + 1} ${completed.has(i) ? "incomplete" : "complete"}`}
+              className="h-11 w-11 shrink-0 text-xs" aria-label={`Mark step ${i + 1} ${completed.has(i) ? "incomplete" : "complete"}`}
               aria-pressed={completed.has(i)} title={completed.has(i) ? "Mark incomplete" : "Mark complete"}
               onClick={() => setCompleted((current) => {
                 const next = new Set(current);
@@ -600,14 +620,16 @@ function RoadmapCardView({ output }: {
               {completed.has(i) ? <Check /> : i + 1}
             </Button>
             <div className="min-w-0 flex-1">
-              <div className="text-sm">{s.action}</div>
+              <div className="text-xs text-muted-foreground mb-1">{completed.has(i) ? "Completed" : i === currentStep ? "Current step" : `Step ${i + 1}`}</div>
+              <div className="text-sm leading-6 font-medium break-words">{s.action}</div>
               <div className="mt-1 flex items-baseline gap-2 flex-wrap text-xs">
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">{s.name}</a>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline inline-flex items-center gap-1 break-words">{s.name}<ExternalLink className="h-3 w-3 shrink-0" /></a>
                 <span className="text-muted-foreground">{s.category}</span>
                 <span className="ml-auto text-muted-foreground">~{s.estMinutes} min</span>
               </div>
-              {s.why && <div className="mt-1 text-xs text-muted-foreground italic">Why: {s.why}</div>}
-              {s.output && <div className="mt-0.5 text-xs text-muted-foreground">You'll have: {s.output}</div>}
+              {s.why && <div className="mt-2 text-sm leading-6 text-muted-foreground break-words">Why: {s.why}</div>}
+              {s.output && <div className="mt-1 text-sm leading-6 text-muted-foreground break-words">You'll have: {s.output}</div>}
+              <Button variant="ghost" size="sm" className="mt-2 text-muted-foreground h-9" onClick={() => onAskAbout(`Help me with step ${i + 1}: ${s.action}. Tool: ${s.name}`)}><Pin />Ask about this step</Button>
             </div>
           </li>
         ))}
@@ -620,8 +642,8 @@ function CategoriesCard({ output }: {
   output: { total: number; categories: Array<{ category: string; count: number; sections: Array<{ name: string; count: number }> }> };
 }) {
   return (
-    <div className="rounded-xl border border-border overflow-hidden">
-      <div className="px-3 py-2 text-[11px] uppercase tracking-widest text-muted-foreground bg-muted/60 inline-flex items-center gap-1.5">
+    <div className="border-y border-border min-w-0">
+      <div className="px-3 py-2 text-[11px] uppercase tracking-widest text-muted-foreground bg-muted/40 flex items-start gap-1.5 break-words">
         <LayoutGrid className="h-3.5 w-3.5" /> {output.categories.length} categories · {output.total.toLocaleString()} tools
       </div>
       <ul className="divide-y divide-border">
@@ -643,16 +665,17 @@ function CategoriesCard({ output }: {
   );
 }
 
-function BrowseCard({ output }: {
+function BrowseCard({ output, onAskAbout }: {
+  onAskAbout: (text: string) => void;
   output: { category: string; section: string | null; totalInCategory: number; results: ToolRow[] };
 }) {
   return (
-    <div className="rounded-xl border border-border overflow-hidden">
-      <div className="px-3 py-2 text-[11px] uppercase tracking-widest text-muted-foreground bg-muted/60 inline-flex items-center gap-1.5">
+    <div className="border-y border-border min-w-0">
+      <div className="px-3 py-2 text-[11px] uppercase tracking-widest text-muted-foreground bg-muted/40 flex items-start gap-1.5 break-words">
         <BookOpen className="h-3.5 w-3.5" /> {output.category}{output.section ? ` · ${output.section}` : ""} · showing {output.results.length} of {output.totalInCategory}
       </div>
       <ul className="divide-y divide-border">
-        {output.results.map((r) => <ToolRowLi key={r.i} r={r} />)}
+        {output.results.map((r) => <ToolRowLi key={r.i} r={r} onAskAbout={onAskAbout} />)}
       </ul>
     </div>
   );
@@ -662,8 +685,8 @@ function CompareCard({ output }: {
   output: { results: Array<{ query: string; found: boolean; i?: number; name?: string; url?: string; category?: string; section?: string }> };
 }) {
   return (
-    <div className="rounded-xl border border-border overflow-hidden">
-      <div className="px-3 py-2 text-[11px] uppercase tracking-widest text-muted-foreground bg-muted/60 inline-flex items-center gap-1.5">
+    <div className="border-y border-border min-w-0">
+      <div className="px-3 py-2 text-[11px] uppercase tracking-widest text-muted-foreground bg-muted/40 flex items-start gap-1.5 break-words">
         <Sparkles className="h-3.5 w-3.5" /> Compare · {output.results.length} tools
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
@@ -676,7 +699,7 @@ function CompareCard({ output }: {
                 </a>
                 <div className="text-muted-foreground mt-0.5">{r.section}</div>
                 <div className="text-[10px] uppercase tracking-wider mt-1 text-muted-foreground">{r.category}</div>
-                <div className="text-[11px] text-primary/80 truncate mt-1">{r.url}</div>
+                <div className="text-[11px] text-primary break-all mt-1">{r.url}</div>
               </>
             ) : (
               <div className="text-muted-foreground italic">"{r.query}" not in the directory.</div>

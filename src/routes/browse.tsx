@@ -112,7 +112,7 @@ function BrowseRoute() {
         </div>
         <div role="status" aria-live="polite" className="mt-4 flex items-center gap-2 text-xs text-muted-foreground min-h-5">
           {updating && <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" />}
-          {isPending ? "Loading tools…" : updating ? "Updating results…" : `${total ? pageOffset(search.page) + 1 : 0}–${Math.min(pageOffset(search.page) + results.length, total)} of ${total.toLocaleString()} results`}
+          {error ? "Results unavailable" : isPending ? "Loading tools…" : updating ? "Updating results…" : `${total ? pageOffset(search.page) + 1 : 0}–${Math.min(pageOffset(search.page) + results.length, total)} of ${total.toLocaleString()} results`}
         </div>
       </div>
       {error ? <div role="alert" className="mt-6 border-t border-border py-6 space-y-3">
@@ -151,7 +151,7 @@ function ToolRow({ tool, index }: { tool: Tool; index: number }) {
   return (
     <a href={tool.url} target="_blank" rel="noopener noreferrer" className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 px-1 sm:px-3 py-4 border-b border-border hover:bg-accent/40 transition-colors">
       <div className="min-w-0">
-        <div className="flex items-start gap-2"><span className="text-xs text-muted-foreground tabular-nums shrink-0 pt-1">{index + 1}.</span><span className="font-semibold group-hover:text-primary break-words">{tool.name}</span></div>
+        <div className="flex items-start gap-2"><span className="text-xs text-muted-foreground tabular-nums shrink-0 pt-1">{index + 1}.</span><span className="min-w-0 font-semibold group-hover:text-primary break-words">{/^[\s⭐★☆\u2060\u200b]+$/u.test(tool.name) ? domain : tool.name}</span></div>
         <p className="text-xs text-muted-foreground break-words mt-1">{domain} · {tool.category}</p>
         {tool.description && <p className="text-sm leading-6 text-muted-foreground mt-2">{tool.description}</p>}
         <div className="flex flex-wrap items-center gap-1.5 mt-2 text-xs text-muted-foreground">

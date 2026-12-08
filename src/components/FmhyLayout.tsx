@@ -42,7 +42,7 @@ export function FmhyLayout({ children, aside, workspace = false }: { children: R
               <span className="hidden min-[360px]:inline">Unlocked<span className="text-primary">.</span></span>
             </Link>
             <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1 ml-3">
-              <Link to="/browse" aria-current={pathname === "/browse" ? "page" : undefined} className={navClass + (pathname === "/browse" ? activeClass : "")}><LayoutGrid className="h-4 w-4" /> Browse</Link>
+              <Link to="/browse" search={{ sort: "relevance", page: 1 }} aria-current={pathname === "/browse" ? "page" : undefined} className={navClass + (pathname === "/browse" ? activeClass : "")}><LayoutGrid className="h-4 w-4" /> Browse</Link>
               <Link to="/ai" aria-current={pathname === "/ai" ? "page" : undefined} className={navClass + (pathname === "/ai" ? activeClass : "")}><Sparkles className="h-4 w-4" /> AI</Link>
               <Link to="/$page" params={{ page: "beginners-guide" }} aria-current={pathname === "/beginners-guide" ? "page" : undefined} className={navClass + (pathname === "/beginners-guide" ? activeClass : "")}><BookOpen className="h-4 w-4" /> Guide</Link>
             </nav>
@@ -83,7 +83,7 @@ export function FmhyLayout({ children, aside, workspace = false }: { children: R
               <DialogContent aria-describedby={undefined} className="left-0 top-0 translate-x-0 translate-y-0 h-dvh w-[min(320px,90vw)] max-w-none rounded-none sm:rounded-none flex flex-col p-4">
                 <DialogTitle className="pb-4 border-b border-border">Unlocked</DialogTitle>
                 <nav aria-label="Main menu" className="grid grid-cols-2 gap-2">
-                  <Button variant="outline" asChild><Link to="/browse" onClick={() => setNavOpen(false)}><LayoutGrid />Browse</Link></Button>
+                  <Button variant="outline" asChild><Link to="/browse" search={{ sort: "relevance", page: 1 }} onClick={() => setNavOpen(false)}><LayoutGrid />Browse</Link></Button>
                   <Button variant="outline" asChild><Link to="/ai" onClick={() => setNavOpen(false)}><Sparkles />AI</Link></Button>
                 </nav>
                 <div className="min-h-0 flex-1 overflow-y-auto"><SideNav pathname={pathname} onNavigate={() => setNavOpen(false)} /></div>

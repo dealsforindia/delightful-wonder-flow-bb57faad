@@ -25,7 +25,7 @@ export function SearchEntry({ query, onQueryChange, onDone, autoFocus = false }:
       event.preventDefault();
       const q = query.trim();
       if (q.length < (mode === "directory" ? 1 : 3)) return;
-      if (mode === "directory") void navigate({ to: "/browse", search: { q } });
+      if (mode === "directory") void navigate({ to: "/browse", search: { q, sort: "relevance", page: 1 } });
       else void navigate({ to: "/ai", search: { q, mode } });
       onDone?.();
     }} className="w-full text-left">

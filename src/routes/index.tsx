@@ -56,7 +56,7 @@ function HomeRoute() {
           <SearchEntry query={query} onQueryChange={setQuery} />
         </div>
         <div className="mt-4 flex flex-wrap justify-center gap-1">
-          <Button variant="ghost" asChild><Link to="/browse">Browse all tools <ArrowRight /></Link></Button>
+          <Button variant="ghost" asChild><Link to="/browse" search={{ sort: "relevance", page: 1 }}>Browse all tools <ArrowRight /></Link></Button>
           <Button variant="ghost" asChild><Link to="/ai"><Sparkles /> AI</Link></Button>
           <Button variant="ghost" asChild><Link to="/$page" params={{ page: "beginners-guide" }}><BookOpen /> Guide</Link></Button>
         </div>
