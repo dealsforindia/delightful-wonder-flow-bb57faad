@@ -6,9 +6,6 @@ import { FmhyLayout } from "@/components/FmhyLayout";
 import { PAGES } from "@/lib/fmhy-pages";
 import { getToolsCount } from "@/lib/tools-data.functions";
 import { getIconscoutIcon } from "@/lib/iconscout.functions";
-import { useState } from "react";
-import { SearchEntry } from "@/components/SearchEntry";
-import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,18 +22,17 @@ export const Route = createFileRoute("/")({
 });
 
 function HomeRoute() {
-  const [query, setQuery] = useState("");
   const fetchCount = useServerFn(getToolsCount);
   const { data: count } = useQuery({ queryKey: ["tools-count"], queryFn: () => fetchCount() });
   const main = PAGES.filter((p) => p.group === "main");
   const tools = PAGES.filter((p) => p.group === "tools");
   return (
     <FmhyLayout>
-      <section className="text-center pt-4 pb-10 md:pt-6 md:pb-12 relative">
-        <div className="mx-auto mb-5 h-14 w-14 rounded-full ring-2 ring-primary/60 overflow-hidden">
+      <section className="text-center py-12 md:py-20 relative">
+        <div className="mx-auto mb-6 h-24 w-24 rounded-full ring-4 ring-primary/60 overflow-hidden shadow-[0_0_60px_-10px_var(--primary)]">
           <img src="/logo.jpg" alt="Unlocked" className="h-full w-full object-cover" />
         </div>
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-black break-words fracture-title">
+        <h1 className="text-5xl md:text-8xl font-black tracking-tighter break-words fracture-title">
           <span className="ft-un">Un</span>
           <span className="relative inline-block">
             <span className="ft-locked">locked</span>
@@ -44,21 +40,22 @@ function HomeRoute() {
             <span className="ft-slice ft-slice-bottom" aria-hidden="true">locked</span>
             <span className="ft-scanline" aria-hidden="true"></span>
           </span>
+          <span className="ft-reflection" aria-hidden="true">
+            <span className="ft-un">Un</span>
+            <span className="ft-locked">locked</span>
+          </span>
         </h1>
 
-        <p className="mt-4 text-base text-muted-foreground max-w-xl mx-auto">
-          Tools, guides & resources. Open to everyone.
+        <p className="mt-16 text-lg md:text-xl text-muted-foreground max-w-xl mx-auto">
+          Your cheat code to the free internet. Tools, guides & goldmines — one search bar.
         </p>
         <div className="mt-3 text-xs text-muted-foreground font-mono">
           [ {count?.toLocaleString() ?? "26,000+"} entries · {PAGES.length} pages ]
         </div>
-        <div className="mt-6 mx-auto max-w-xl">
-          <SearchEntry query={query} onQueryChange={setQuery} />
-        </div>
-        <div className="mt-4 flex flex-wrap justify-center gap-1">
-          <Button variant="ghost" asChild><Link to="/browse" search={{ sort: "relevance", page: 1 }}>Browse all tools <ArrowRight /></Link></Button>
-          <Button variant="ghost" asChild><Link to="/ai"><Sparkles /> AI</Link></Button>
-          <Button variant="ghost" asChild><Link to="/$page" params={{ page: "beginners-guide" }}><BookOpen /> Guide</Link></Button>
+        <div className="mt-8 flex flex-wrap justify-center gap-2">
+          <Link to="/browse" className="px-6 py-3 rounded-lg bg-primary text-primary-foreground font-bold hover:brightness-110 shadow-[0_0_30px_-8px_var(--primary)] inline-flex items-center gap-2">Browse all tools <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/ai" className="px-6 py-3 rounded-lg border border-border hover:bg-accent font-medium inline-flex items-center gap-2"><Sparkles className="h-4 w-4" /> Ask AI</Link>
+          <Link to="/$page" params={{ page: "beginners-guide" }} className="px-6 py-3 rounded-lg border border-border hover:bg-accent font-medium inline-flex items-center gap-2"><BookOpen className="h-4 w-4" /> Beginners Guide</Link>
         </div>
       </section>
 
@@ -95,10 +92,12 @@ function PageCard({ p }: { p: (typeof PAGES)[number] }) {
     <Link
       to="/$page"
       params={{ page: p.slug }}
-      className="group relative overflow-hidden rounded-lg border border-border bg-card hover:border-primary/60 transition-colors p-4 flex gap-3"
+      className="group relative overflow-hidden rounded-xl border border-border bg-card hover:border-current transition-colors p-4 flex gap-3"
+      style={{ ["--tw-border-opacity" as string]: 1 }}
     >
       <span
         className="mt-0.5 shrink-0 h-12 w-12 rounded-lg grid place-items-center text-lg font-bold overflow-hidden"
+        style={is3d ? undefined : { background: `${p.color}22`, color: p.color }}
         aria-hidden="true"
       >
         {iconUrl ? (
@@ -107,7 +106,7 @@ function PageCard({ p }: { p: (typeof PAGES)[number] }) {
             alt=""
             className={
               is3d
-                ? "h-12 w-12 object-contain transition-transform duration-300 group-hover:scale-105"
+                ? "h-12 w-12 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
                 : "h-7 w-7 object-contain icon-invert"
             }
             loading="lazy"
@@ -117,7 +116,7 @@ function PageCard({ p }: { p: (typeof PAGES)[number] }) {
         )}
       </span>
       <div className="min-w-0">
-        <div className="font-semibold group-hover:text-primary">
+        <div className="font-semibold group-hover:text-current" style={{ ["--hover-color" as string]: p.color }}>
           {p.title}
         </div>
         <p className="text-sm text-muted-foreground line-clamp-2">{p.details}</p>

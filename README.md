@@ -58,3 +58,7 @@ Copy `.env.example` to `.env` and fill in your values. For hosted deployments, s
 - `GOOGLE_API_KEY` — required for AI search, chat, and roadmaps.
 - `NODE_ENV` — set to `production` by the deployment configs.
 - `PORT` — internal port (3000 for Azure/PM2, ignored by Vercel).
+
+## Directory provenance
+
+The reference content is refreshed from the [FMHY community wiki](https://github.com/fmhy/edit/tree/main/docs). Unlocked is an independent interface and is not affiliated with FMHY. Individual services set their own access, price, and usage terms.

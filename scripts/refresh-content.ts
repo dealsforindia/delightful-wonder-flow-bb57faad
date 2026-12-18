@@ -145,7 +145,8 @@ function lineTags(line: string, description: string): string[] {
   if (line.includes("\u2b50")) tags.push("recommended");
   if (/github\.com|gitlab\.|codeberg\.org|open.?source/i.test(line)) tags.push("open source");
   if (/self.?host/i.test(hay)) tags.push("self-hostable");
-  if (/sign.?up|login required|account required|phone #|register/i.test(hay)) tags.push("signup");
+  const signupEvidence = hay.replace(/\b(?:no|without)\s+(?:sign[ -]?up|log[ -]?in|registration|account)(?: required| needed)?\b/gi, "");
+  if (/sign.?up|login required|account required|phone #|register/i.test(signupEvidence)) tags.push("signup");
   if (/paid|premium|subscription|free trial|freemium/i.test(hay)) tags.push("paid");
   for (const [re, tag] of [
     [/windows/i, "windows"],
@@ -188,6 +189,17 @@ function nameFromUrl(url: string): string | null {
   return null;
 }
 
+/** Small, exact-URL supplements from provider documentation; never shared with adjacent links. */
+function verifiedDescription(url: string): string | undefined {
+  switch (url.replace(/\/$/, "")) {
+    case "https://pdfresizer.com":
+      // https://pdfresizer.com/optimize
+      return "PDF toolkit with an online PDF compression optimizer. Files are uploaded to the server.";
+    case "https://www.audacityteam.org":
+      // https://manual.audacityteam.org/man/noise_reduction.html
+      return "Audio editor. Noise Reduction reduces steady background hum, buzz, and hiss using a sample of the noise.";
+  }
+}
 function parseTools(md: string, category: string): Entry[] {
   const out: Entry[] = [];
   let section = "General";
@@ -212,6 +224,8 @@ function parseTools(md: string, category: string): Entry[] {
     const re = /\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g;
     let m: RegExpExecArray | null;
     let primaryName = "";
+    const primaryPrefix = line.search(/\]\(https?:\/\/[^)\s]+\)\**\s+[–—-]\s+/);
+    const suffixStart = primaryPrefix < 0 ? -1 : line.indexOf(")", primaryPrefix) + 1;
     while ((m = re.exec(line))) {
       let name = m[1].replace(/[*_`]/g, "").trim();
       const url = m[2];
@@ -228,15 +242,17 @@ function parseTools(md: string, category: string): Entry[] {
       // A secondary link whose text was generic ("Discord", "GitHub", "Mirror")
       // is a companion of the line's main tool, not a standalone entry — tag it
       // so search and AI can rank it below real tools.
-      const companion = primaryName !== "" && wasGeneric;
+      // Links inside a description can point to documentation or other services,
+      // so never copy the lead tool's capability claims onto them.
+      const companion = primaryName !== "" && (wasGeneric || (suffixStart >= 0 && m.index > suffixStart));
       if (!primaryName) primaryName = name;
       out.push({
         n: name,
         u: url,
         c: category,
         s: section,
-        d: description,
-        t: companion ? [...tags, "companion"] : tags,
+        d: companion ? "" : (verifiedDescription(url) ?? description),
+        t: companion ? ["companion"] : tags,
       });
     }
   }
@@ -254,14 +270,20 @@ async function main() {
   const rows: string[] = [];
 
   for (const [upstream, slug] of Object.entries(PAGES)) {
-    const res = await fetch(`${RAW}/${upstream}.md`);
-    if (!res.ok) {
-      console.error(`  !! ${upstream}: HTTP ${res.status} — kept local copy`);
-      continue;
-    }
-    const next = await res.text();
     const file = path.join(CONTENT_DIR, `${slug}.md`);
     const prev = existsSync(file) ? await readFile(file, "utf8") : "";
+    let next = prev;
+    if (!process.argv.includes("--from-local")) {
+      const res = await fetch(`${RAW}/${upstream}.md`, { signal: AbortSignal.timeout(25_000) });
+      if (!res.ok) {
+        if (!prev) throw new Error(`${upstream}: HTTP ${res.status} with no local snapshot`);
+        console.error(`  !! ${upstream}: HTTP ${res.status} — using existing page in directory`);
+      } else {
+        next = await res.text();
+      }
+    } else if (!prev) {
+      throw new Error(`Missing local snapshot for ${slug}`);
+    }
 
     if (prev !== next) {
       const prevLines = new Set(prev.split("\n"));

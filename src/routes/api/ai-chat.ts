@@ -1,5 +1,6 @@
+import { ensureVisibleChatFinish } from "@/lib/ai-chat-finish";
 import { createFileRoute } from "@tanstack/react-router";
-import { convertToModelMessages, streamText, stepCountIs, tool, type UIMessage } from "ai";
+import { convertToModelMessages, createUIMessageStreamResponse, streamText, stepCountIs, tool, type UIMessage } from "ai";
 import { z } from "zod";
 import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
 import { aiErrorMessage } from "@/lib/ai-errors";
@@ -36,6 +37,15 @@ function rateLimited(key: string) {
   hits.set(key, recent);
   if (hits.size > 5000) hits.clear();
   return recent.length > RATE_LIMIT;
+}
+
+function toolDomain(url: string): string {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.hostname : "";
+  } catch {
+    return "";
+  }
 }
 
 /** Strip control chars and anything that tries to impersonate system/tool turns. */
@@ -148,7 +158,7 @@ ${modeHint}${memoryBlock}`;
               return {
                 query,
                 results: ranked.map(({ i, tool: t, why }) => ({
-                  i, name: t.name, url: t.url, category: t.category, section: t.section, description: t.description ?? "", tags: t.tags ?? [], why,
+                  i, name: t.name, url: t.url, domain: toolDomain(t.url), category: t.category, section: t.section, description: t.description ?? "", tags: t.tags ?? [], why,
                 })),
               };
             },
@@ -177,7 +187,7 @@ ${modeHint}${memoryBlock}`;
                 title: roadmap.title,
                 totalMinutes: roadmap.totalMinutes,
                 steps: roadmap.steps.map((s) => ({
-                  i: s.i, name: s.name, url: s.url, category: s.category, section: s.section, description: TOOLS[s.i]?.description ?? "", tags: TOOLS[s.i]?.tags ?? [],
+                  i: s.i, name: s.name, url: s.url, domain: toolDomain(s.url), category: s.category, section: s.section, description: TOOLS[s.i]?.description ?? "", tags: TOOLS[s.i]?.tags ?? [],
                   action: s.action, output: s.output, why: s.why, estMinutes: s.estMinutes,
                 })),
               };
@@ -223,7 +233,7 @@ ${modeHint}${memoryBlock}`;
               return {
                 category, section: section ?? null, totalInCategory: results.length,
                 results: slice.map((t, i) => ({
-                  i: TOOLS.indexOf(t), name: t.name, url: t.url, category: t.category, section: t.section, description: t.description ?? "", tags: t.tags ?? [],
+                  i: TOOLS.indexOf(t), name: t.name, url: t.url, domain: toolDomain(t.url), category: t.category, section: t.section, description: t.description ?? "", tags: t.tags ?? [],
                   _rank: i,
                 })),
               };
@@ -240,7 +250,7 @@ ${modeHint}${memoryBlock}`;
                 const exact = TOOLS.find((t) => t.name.toLowerCase() === needle);
                 const partial = exact ?? TOOLS.find((t) => t.name.toLowerCase().includes(needle));
                 return partial
-                  ? { query: n, found: true as const, i: TOOLS.indexOf(partial), name: partial.name, url: partial.url, category: partial.category, section: partial.section, description: partial.description ?? "", tags: partial.tags ?? [] }
+                  ? { query: n, found: true as const, i: TOOLS.indexOf(partial), name: partial.name, url: partial.url, domain: toolDomain(partial.url), category: partial.category, section: partial.section, description: partial.description ?? "", tags: partial.tags ?? [] }
                   : { query: n, found: false as const };
               });
               return { results };
@@ -263,21 +273,25 @@ ${modeHint}${memoryBlock}`;
           maxRetries: 0,
           abortSignal: request.signal,
           system,
-          messages: convertToModelMessages(body.messages),
+          messages: convertToModelMessages(body.messages, { ignoreIncompleteToolCalls: true }),
           tools,
-          stopWhen: [stepCountIs(12), ({ steps }) => {
+          stopWhen: stepCountIs(7),
+          prepareStep: ({ stepNumber, steps }) => {
             const last = steps.at(-1);
-            return last?.content.some((part) => part.type === "tool-error") === true ||
-              last?.toolResults.some((part) => {
-                if (part.toolName !== "build_roadmap") return false;
-                const output = part.output as { steps?: unknown[] };
-                return !output.steps?.length;
-              }) === true;
-          }],
+            const lookupComplete = last?.toolResults.some(({ toolName }) =>
+              ["search_tools", "build_roadmap", "browse_category", "compare_tools"].includes(toolName),
+            );
+            const toolFailed = last?.content.some(({ type }) => type === "tool-error");
+            if (stepNumber < 6 && !lookupComplete && !toolFailed) return;
+            return {
+              toolChoice: "none" as const,
+              system: system + "\n\nFinish with the user-facing answer now. Use only completed tool results. If the lookup found no matches, say so and ask one useful question. If a tool failed, explain what could not be completed and use any available verified results.",
+            };
+          },
           temperature: 0.4,
         });
 
-        return result.toUIMessageStreamResponse({
+        const stream = result.toUIMessageStream({
           originalMessages: body.messages,
           sendReasoning: true,
           onError: (error) => {
@@ -286,6 +300,7 @@ ${modeHint}${memoryBlock}`;
             return message;
           },
         });
+        return createUIMessageStreamResponse({ stream: stream.pipeThrough(ensureVisibleChatFinish()) });
       },
     },
   },

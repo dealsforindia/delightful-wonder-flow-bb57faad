@@ -15,14 +15,15 @@ export function selectCandidates<T extends { i: number }>(
  * The named tool wins over the number; picks whose name matches no candidate are dropped.
  */
 export function resolveNamedPicks<T extends { i: number; name?: string | null }>(
-  picks: T[], candidates: number[], nameOf: (id: number) => string,
+  picks: T[], candidates: number[], nameOf: (id: number) => string, strict = false,
 ): Array<T & { i: number }> {
   const norm = (v: string) => v.replace(/[\u200B-\u200D\u2060\uFEFF]/g, "").trim().toLowerCase();
   return picks.map((pick) => {
-    const byNumber = candidates[pick.i - 1];
-    if (!pick.name) return { ...pick, i: byNumber ?? -1 };
+    const byNumber = Number.isInteger(pick.i) ? candidates[pick.i - 1] : undefined;
+    if (!pick.name) return { ...pick, i: strict ? -1 : byNumber ?? -1 };
     const wanted = norm(pick.name);
     if (byNumber !== undefined && norm(nameOf(byNumber)) === wanted) return { ...pick, i: byNumber };
+    if (strict) return { ...pick, i: -1 };
     const byName = candidates.find((id) => norm(nameOf(id)) === wanted);
     return { ...pick, i: byName ?? -1 };
   });
