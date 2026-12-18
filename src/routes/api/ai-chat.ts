@@ -1,10 +1,11 @@
+import { buildIndexedFallback } from "@/lib/ai-roadmap-fallback";
 import { ensureVisibleChatFinish } from "@/lib/ai-chat-finish";
 import { createFileRoute } from "@tanstack/react-router";
-import { convertToModelMessages, createUIMessageStreamResponse, streamText, stepCountIs, tool, type UIMessage } from "ai";
+import { convertToModelMessages, createUIMessageStream, createUIMessageStreamResponse, streamText, stepCountIs, tool, type UIMessage } from "ai";
 import { z } from "zod";
 import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
 import { aiErrorMessage } from "@/lib/ai-errors";
-import { buildRoadmap, rankTools } from "@/lib/ai-tools.server";
+import { buildRoadmap, rankTools, scoreTools } from "@/lib/ai-tools.server";
 import { TOOLS } from "@/lib/tools-data.server";
 import type { Tool } from "@/lib/tools-data";
 
@@ -92,6 +93,60 @@ export const Route = createFileRoute("/api/ai-chat")({
         }
         if (body.messages.length > MAX_MESSAGES) {
           body.messages = body.messages.slice(-MAX_MESSAGES);
+        }
+
+        // Explicit modes already tell us which tool to run. Do not spend a
+        // separate model call guessing intent or lose results to a later quota error.
+        const explicitMode = body.mode === "search" || body.mode === "roadmap" ? body.mode : null;
+        const lastUser = body.messages.filter(message => message.role === "user").at(-1);
+        const requestText = lastUser?.parts?.flatMap(part => part.type === "text" ? [part.text] : [])
+          .join(" ").trim().slice(0, 1600) ?? "";
+        if (explicitMode && requestText.length > 1) {
+          const text = requestText.replace(/^(?:build me a roadmap for|find me tools for):\s*/i, "");
+          const toolName = explicitMode === "search" ? "search_tools" : "build_roadmap";
+          const toolCallId = crypto.randomUUID();
+          return createUIMessageStreamResponse({ stream: createUIMessageStream({
+            execute: async ({ writer }) => {
+              writer.write({ type: "start", messageId: crypto.randomUUID() });
+              writer.write({ type: "start-step" });
+              writer.write({ type: "tool-input-available", toolCallId, toolName, input: explicitMode === "search" ? { query: text } : { goal: text } });
+              let output: unknown;
+              let response: string;
+              if (explicitMode === "search") {
+                const ranked = await rankTools(text, undefined, 3, undefined, "", request.signal);
+                const results = ranked.map(({ i, tool: t, why }) => ({
+                  i, name: t.name, url: t.url, domain: toolDomain(t.url), category: t.category, section: t.section,
+                  description: t.description ?? "", tags: t.tags ?? [], why,
+                }));
+                output = { query: text, results };
+                response = results.length
+                  ? "These directory entries match the task. Compare their listed features and requirements before choosing."
+                  : "I couldn't find a directory entry that supports the request as written. Try naming the main action and file type.";
+              } else {
+                try {
+                  const roadmap = await buildRoadmap(text, "", { abortSignal: request.signal });
+                  if (!roadmap.steps.length) throw new Error("No grounded roadmap steps");
+                  output = roadmap;
+                  response = "Start with step 1 and keep its output for the next step. The tool links come from the directory.";
+                } catch (error) {
+                  if (request.signal.aborted) throw error;
+                  const fallback = buildIndexedFallback(text, TOOLS, scoreTools);
+                  output = fallback;
+                  response = fallback.steps.length
+                    ? `AI planning is unavailable. I matched ${fallback.steps.length} of the tasks you listed to directory tools without guessing missing steps.`
+                    : "AI planning is unavailable. List the tasks you want to do, separated by commas, and I can match them to indexed tools.";
+                }
+              }
+              writer.write({ type: "tool-output-available", toolCallId, output });
+              const id = crypto.randomUUID();
+              writer.write({ type: "text-start", id });
+              writer.write({ type: "text-delta", id, delta: response });
+              writer.write({ type: "text-end", id });
+              writer.write({ type: "finish-step" });
+              writer.write({ type: "finish", finishReason: "stop" });
+            },
+            onError: aiErrorMessage,
+          }) });
         }
 
         let model;
