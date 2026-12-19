@@ -456,7 +456,7 @@
 
 ## ▷ Downloading / Téléchargement
 
-* ⭐ **[⁠Loadix](https://loadix.fun/)** - Movies / TV / Anime
+* ⭐ **[⁠Loadix](https://loadix.cc/)** - Movies / TV / Anime
 * [WawaCity](https://www.wawacity.press/) - Movies / TV / [Status](https://wawacity-info.com/) / [Telegram](https://t.me/Wawacityofficiel)
 * [Extreme-Down](https://www.extreme-down.rentals/) - Video / Audio / Books
 * [MuaDib](https://muaddib-sci-fi.blogspot.com/) - Sci-Fi Movies
@@ -501,7 +501,7 @@
 * [Voiranime](https://voiranime.cx/) - Anime / Sub / 1080p
 * [FRAnime](https://franime.fr/) - Anime / Sub / 1080p
 * [vostfree](https://vostfree.ws/) - Anime / Sub / 1080p
-* [anime-sama](https://anime-sama.to/), [2](https://anime-sama.pw/) - Anime
+* [anime-sama](https://anime-sama.tv/), [2](https://anime-sama.pw/) - Anime
 * [French Anime](https://french-anime.com/) - Anime / Sub / 1080p
 * [dessinanime](https://dessinanime.cc/) - Cartoons / Anime
 * [Miaw Sports](https://miaw.ltd/) - Live TV / Sports
@@ -671,6 +671,7 @@
 * [hdmozi](https://hdmozi.hu/) - Movies / TV / Sub / Dub / 1080p
 * [OnlineFilmekIngyen](https://www.onlinefilmekingyen1.com/) - Movies / Sub / Dub / 1080p
 * [filmezek](https://filmezek.com/) - Movies
+* [Videa](https://videa.hu/) - Movies / TV
 * [animedrive](https://animedrive.hu/) - Anime
 * [Myonlinerádió](https://myonlineradio.hu/) - Radio Stations
 
@@ -1495,7 +1496,6 @@
 
 ## ▷ Streaming / Streamear
 
-* ⭐ **[HDFull](https://dominioshdfull.com/)** - Movies / TV / Anime / 1080p / Signup Required / Castilian / Latino
 * ⭐ **[PelisForte](https://pelisforte.se/)** - Movies / TV / [Telegram](https://t.me/+AoDIyo4alws1OGMx)
 * ⭐ **[Cinubo](https://cinubo.com/)** - Movies / TV / Anime / Signup Required / [Status](https://enlaces.ly/) / [Telegram](https://t.me/seriesly) / [Discord](https://discord.com/invite/pmDQYHxjnA)
 * ⭐ **[AnimeAV1](https://animeav1.com/)** - Anime
@@ -1557,7 +1557,6 @@
 * [veranimes](https://wwv.veranimes.net/) - Anime
 * [mundodonghua](https://www.mundodonghua.com/) - Anime / Sub
 * [estrenosanime](https://estrenosanime.net/) - Anime
-* [animeonline](https://ww3.animeonline.ninja/) - Anime / Sub
 * [LACartoons](https://www.lacartoons.com/) - Cartoons
 * [LatinLucha](https://latinlucha.es/) - WWE / MMA Replays / Latino
 * [EventosHQ](https://www.eventoshq.me/) - WWE / MMA Replays / Latino
@@ -1761,7 +1760,6 @@
 * [⁠HocMai Hướng Nghiệp](https://huongnghiep.hocmai.vn/) - Career + University Guidance
 * [DOL THPT](https://dolthpt.vn/) or [DOL IELTS](https://tuhoc.dolenglish.vn/) - Exam Prep
 * [Forumvi](https://www.forumvi.com/) - Forum Creator
-* [MuaThongMinh](https://muathongminh.vn/) - E-commerce Price Tracker
 
 ## ▷ Torrenting / Tải tệp bằng torrent
 
