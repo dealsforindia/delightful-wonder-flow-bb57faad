@@ -67,10 +67,9 @@
 ## ▷ PDF Search
 
 * ⭐ **[OceanOfPDF](https://oceanofpdf.com/)** - Books / Comics
-* [pdfroom](https://pdfroom.com/) - Books / Comics
 * [Ebook PDF](https://ebookpdf.com/) - Books
 * [KuPDF](https://kupdf.net/) - Books
-* [ePDF](https://epdf.pub/), [2](https://epdf.pub/) - Books
+* [ePDF](https://epdf.pub/) - Books
 * [PDFCoffee](https://pdfcoffee.com) - Books
 * [AWS S3](https://www.google.com/search?q=site%3As3.amazonaws.com+%3CSearch+term%3E+filetype%3Apdf) - Find PDFs on AWS
 
@@ -125,7 +124,6 @@
 
 * ⭐ **[Reader View](https://webextension.org/listing/chrome-reader-view.html)**, [2](https://mybrowseraddon.com/reader-view.html)
 * ⭐ **[Google Play Books](https://play.google.com/books)** - Manage Books / Auto Metadata / Allows 1000 Uploads
-* [Anna’s Archive Reader](https://annas-archive.gl/view), [2](https://annas-archive.pk/view), [3](https://annas-archive.gd/view)
 * [Flow](https://www.flowoss.com/)
 * [Online Cloud File Viewer](https://www.fviewer.com/)
 * [Readwok](https://readwok.com/)
@@ -185,7 +183,7 @@
 
 # ► Special Interest
 
-* ↪️ **[Survival / Preparedness](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/edu#wiki_.25B7_survival_.2F_preparedness)**
+* ↪️ **[Survival / Preparedness](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/edu/#wiki_.25B7_survival_.2F_preparedness)**
 * ⭐ **[The Anarchist Library](https://theanarchistlibrary.org/special/index)** - Anarchism
 * [FreeSFOnline](https://www.freesfonline.net/) - Sci-Fi / Fantasy
 * [eBookHunter.net](https://www.ebookhunter.net/) or [EpubPuB](https://www.epub.pub/) - Romance / Fantasy
@@ -219,7 +217,6 @@
 * [Wuxiabox](https://www.wuxiabox.com/) - Online Reading
 * [⁠Cyrisia](https://cyrisia.com/) - Online Reading / [Discord](https://discord.gg/D658v592RV)
 * [WuxiaSpot](https://www.wuxiaspot.com/) - Online Reading
-* [⁠ReChapters](https://www.rechapters.com/) - Online Reading
 * [WTR-LAB](https://wtr-lab.com/) - Online Reading / Requires Sign-Up for AI Translations
 * [Translated Light Novels](https://rentry.co/FMHYB64#translated-light-novels) - Downloads
 * [⁠jnovels](https://jnovels.com/) - Downloads
@@ -227,6 +224,7 @@
 * [Wuxia World](https://wuxiaworld.site/) - Online Reading / [Discord](https://discord.gg/kAg83YMJYN)
 * [Ranobes](https://ranobes.top/) - Online Reading
 * [NovelBuddy](https://novelbuddy.me/) - Online Reading
+* [NovelRaven](https://novelraven.com/) - Online Reading
 * [ReadNovelFull](https://readnovelfull.com) - Online Reading
 * [Just Light Novels](https://www.justlightnovels.com/) - Downloads
 * [LightNovelHeaven](https://lightnovelheaven.com), [AllNovel](https://novelfull.com/), [NovelFull](https://novelfull.com/) or [NOVGO](https://novgo.net/) - Online Reading
@@ -310,7 +308,7 @@
 * [ThoughtCo](https://www.thoughtco.com/us-historical-newspapers-online-by-state-1422215)
 * [Library of Congress Newspapers](https://guides.loc.gov/foreign-newspapers/digital-resources)
 * [Archive.org Newspapers](https://rentry.co/FMHYB64#archiveorg-newspapers)
-* [World-Newspapers](https://world-newspapers.com/), [NewsPaperIndex](https://www.newspaperindex.com/) or [Paperboy](https://www.thepaperboy.com/) - Online Newspaper Indexes
+* [World-Newspapers](https://world-newspapers.com/) or [Paperboy](https://www.thepaperboy.com/) - Online Newspaper Indexes
 * [LA Times](https://latimes.newspapers.com/)
 * [Front Pages](https://www.frontpages.com/) - Newspaper Front Pages
 * [Elephind](https://www.elephind.com/) - Historical Newspaper Archive
@@ -421,7 +419,6 @@
 * 🌐 **[EverythingMoe](https://everythingmoe.com/section/manga)** - Manga Site Index / [Subreddit](https://www.reddit.com/r/everythingmoe/) / [Discord](https://discord.gg/GuueaDgKdS)
 * 🌐 **[⁠JustIndex](https://justindex.cc/)** - Manga Site Index / [Mirrors](https://projectjust.xyz/) / [Subreddit](https://www.reddit.com/r/ProjectJust) / [Discord](https://discord.gg/P3yqksmGun)
 * 🌐 **[Rawmangaz](https://clarasguide.valeena.workers.dev/Guides/rawmangaz/)** - List of Raw Manga Sites
-* ⭐ **[Kagane](https://kagane.org/)**
 * ⭐ **[MangaDot](https://mangadot.net/)**, [2](https://mangadot.to/) / [Matrix](https://fuckdm.ca/)
 * ⭐ **[Weeb Central](https://weebcentral.com/)**
 * ⭐ **[Atsumaru](https://atsu.moe/)** / [Discord](https://discord.gg/Tj4QmEF4uV)
@@ -504,10 +501,10 @@
 * [freemagazines](https://freemagazines.top/) - VK
 * [FreeMagazinePDF](https://freemagazinespdf.com/) - VK
 * [⁠EBooksYard](https://ebooksyard.com/) - VK
+* [⁠Magazedia](https://en.magazedia.com/) / Some NSFW
 * [4kw Magazines](https://4kw.in/) - VK
 * [ENMagazine](https://t.me/enmagazine) - Telegram
 * [World Mags](https://www.worldmags.net/) - Nitroflare / Novafile
-* [PDF Dude](https://pdfdude.com/) - Novafile
 * [PDF Magazines Download](https://pdf-magazines-download.com/) - Novafile
 * [PDF Magaz](https://www.pdfmagaz.in/) - Novafile / Some NSFW
 * [PDF Magazines Archive](https://pdf-magazines-archive.com/) - Novafile
@@ -542,7 +539,6 @@
 * [HathiTrust](https://www.hathitrust.org/)
 * [FreeBookCentre](https://freebookcentre.net/)
 * [OAPEN](https://oapen.org/)
-* [VDOC.PUB](https://vdoc.pub/)
 * [Sciarium](https://sciarium.com/)
 * [OpenED](https://open.bccampus.ca/)
 * [De Gruyter Brill](https://www.degruyterbrill.com/?submittedFilterId=by-type&access_4=open&pageSize=10&sort=datedescending&type_5=book)
@@ -562,7 +558,6 @@
 * [OpenEdition](https://www.openedition.org/) - Books / Journals
 * [JSTOR](https://www.jstor.org/) - Books / Journals
 * [UCL Press](https://www.uclpress.co.uk/) - Books / Journals
-* [](https://doabooks.org/) -
 * [2012 Book Archive](https://2012books.lardbucket.org/) - Creative Commons Books
 * [⁠DOAB](https://doabooks.org/) - Open Access Books 
 * [CK-12](https://www.ck12.org/browse/) - Interactive Textbooks
@@ -761,6 +756,7 @@
 * [Catalyzex](https://www.catalyzex.com/), [AI Reading List](https://docs.google.com/document/d/1bEQM1W-1fzSVWNbS4ne5PopB2b7j8zD4Jc3nm4rbK-U/) or [Daily Papers](https://huggingface.co/papers) - AI Research Papers
 * [CensorBib](https://censorbib.nymity.ch/) or [Censored Planet](https://censoredplanet.org/) - Internet Censorship Research Papers
 * [Connected Papers](https://www.connectedpapers.com/) or [LitMaps](https://app.litmaps.com/) - Find Connected Academic Papers
+* [Sci-Net](https://sci-net.xyz/) - Request Scientific Papers / Paid
 
 ***
 
@@ -789,7 +785,6 @@
 * [Heystacks](https://heystacks.com/) - Public Google Docs
 * [Higher Intellect](https://preterhuman.net/) - Document Search
 * [PDFHost](https://pdfhost.io/) - Document Search
-* [DOKU.PUB](https://doku.pub/) - Science / Articles
 * [Academic Journals](https://academicjournals.org/) - Science / Articles
 * [DOAJ](https://doaj.org/) - Journals / Articles
 * [Proquest](https://www.proquest.com/) - Journals / Articles
