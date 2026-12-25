@@ -18,3 +18,27 @@ test("matches an explicit workflow to canonical URLs and preserves order", () =>
 test("does not fabricate unspecified workflow tasks", () => {
   assert.deepEqual(buildIndexedFallback("Make a good video", tools, () => [0]).steps, []);
 });
+test("drops unfit steps instead of padding when requireStepFit is enabled", () => {
+  const result = buildIndexedFallback(
+    "Build me a roadmap for: record my screen, calibrate quantum flux",
+    tools,
+    (query) => (query.includes("screen") ? [0] : [2]),
+    { requireStepFit: true },
+  );
+  assert.equal(result.steps.length, 1);
+  assert.equal(result.steps[0]?.name, "Recorder");
+  assert.equal(result.omitted, 1);
+});
+test("keeps noun pairs intact when splitting tasks", () => {
+  const seenQueries: string[] = [];
+  buildIndexedFallback(
+    "draft essay, check grammar and spelling",
+    tools,
+    (query) => {
+      seenQueries.push(query);
+      return [];
+    },
+  );
+  assert.equal(seenQueries.length, 2);
+  assert.match(seenQueries[1], /grammar/);
+});

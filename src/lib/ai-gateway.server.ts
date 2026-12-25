@@ -13,7 +13,7 @@ import { createGoogleGenerativeAI } from "@ai-sdk/google";
  *
  * Usage stays the same everywhere in the app:
  *   const gateway = createLovableAiGatewayProvider();
- *   const model = gateway("google/gemini-2.5-flash");
+ *   const model = gateway("google/gemini-3.5-flash-lite");
  */
 export function createLovableAiGatewayProvider(_ignoredApiKey?: string) {
   const googleKey = process.env.GOOGLE_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY;

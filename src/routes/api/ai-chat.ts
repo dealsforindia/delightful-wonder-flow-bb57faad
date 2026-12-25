@@ -5,7 +5,7 @@ import { convertToModelMessages, createUIMessageStream, createUIMessageStreamRes
 import { z } from "zod";
 import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
 import { aiErrorMessage } from "@/lib/ai-errors";
-import { buildRoadmap, rankTools, scoreTools } from "@/lib/ai-tools.server";
+import { buildRoadmap, rankTools, scoreTools, suggestNearbyCategories } from "@/lib/ai-tools.server";
 import { TOOLS } from "@/lib/tools-data.server";
 import type { Tool } from "@/lib/tools-data";
 
@@ -112,30 +112,46 @@ export const Route = createFileRoute("/api/ai-chat")({
               writer.write({ type: "tool-input-available", toolCallId, toolName, input: explicitMode === "search" ? { query: text } : { goal: text } });
               let output: unknown;
               let response: string;
-              if (explicitMode === "search") {
-                const ranked = await rankTools(text, undefined, 3, undefined, "", request.signal);
-                const results = ranked.map(({ i, tool: t, why }) => ({
-                  i, name: t.name, url: t.url, domain: toolDomain(t.url), category: t.category, section: t.section,
-                  description: t.description ?? "", tags: t.tags ?? [], why,
-                }));
-                output = { query: text, results };
-                response = results.length
-                  ? "These directory entries match the task. Compare their listed features and requirements before choosing."
-                  : "I couldn't find a directory entry that supports the request as written. Try naming the main action and file type.";
-              } else {
-                try {
-                  const roadmap = await buildRoadmap(text, "", { abortSignal: request.signal });
-                  if (!roadmap.steps.length) throw new Error("No grounded roadmap steps");
-                  output = roadmap;
-                  response = "Start with step 1 and keep its output for the next step. The tool links come from the directory.";
-                } catch (error) {
-                  if (request.signal.aborted) throw error;
-                  const fallback = buildIndexedFallback(text, TOOLS, scoreTools);
-                  output = fallback;
-                  response = fallback.steps.length
-                    ? `AI planning is unavailable. I matched ${fallback.steps.length} of the tasks you listed to directory tools without guessing missing steps.`
-                    : "AI planning is unavailable. List the tasks you want to do, separated by commas, and I can match them to indexed tools.";
+              try {
+                if (explicitMode === "search") {
+                  const ranked = await rankTools(text, undefined, 3, undefined, "", request.signal);
+                  const results = ranked.map(({ i, tool: t, why }) => ({
+                    i, name: t.name, url: t.url, domain: toolDomain(t.url), category: t.category, section: t.section,
+                    description: t.description ?? "", tags: t.tags ?? [], why,
+                  }));
+                  const nearbyCategories = results.length ? [] : suggestNearbyCategories(text);
+                  output = { query: text, results, ...(nearbyCategories.length ? { nearbyCategories } : {}) };
+                  response = results.length
+                    ? `Matched ${results.length} directory ${results.length === 1 ? "entry" : "entries"} for this task. Check each entry's description, badges, and account requirements before choosing.`
+                    : nearbyCategories.length
+                      ? `I couldn't find a directory entry that directly matches "${text}". Try browsing ${nearbyCategories.join(" or ")}, or name the specific action and file type.`
+                      : `I couldn't find a directory entry that directly matches "${text}". Try naming the specific action, platform, or file type.`;
+                } else {
+                  try {
+                    const roadmap = await buildRoadmap(text, "", { abortSignal: request.signal });
+                    const nearbyCategories = roadmap.steps.length ? [] : (roadmap.nearbyCategories ?? suggestNearbyCategories(text));
+                    output = { ...roadmap, ...(nearbyCategories.length ? { nearbyCategories } : {}) };
+                    response = roadmap.steps.length
+                      ? `Built a ${roadmap.steps.length}-step roadmap (~${roadmap.totalMinutes} min). Start with step 1 and keep its output for the next step.${roadmap.omittedSteps ? ` Dropped ${roadmap.omittedSteps} step${roadmap.omittedSteps === 1 ? "" : "s"} without a fitting directory tool.` : ""}`
+                      : nearbyCategories.length
+                        ? `I couldn't find directory tools that fit a roadmap for "${text}". Try browsing ${nearbyCategories.join(" or ")}, or list the specific steps you want covered.`
+                        : `I couldn't find directory tools that fit a roadmap for "${text}". List the specific steps you want covered, separated by commas.`;
+                  } catch (error) {
+                    if (request.signal.aborted) throw error;
+                    const fallback = buildIndexedFallback(text, TOOLS, scoreTools, { requireStepFit: true });
+                    const nearbyCategories = fallback.steps.length ? [] : suggestNearbyCategories(text);
+                    output = { ...fallback, ...(nearbyCategories.length ? { nearbyCategories } : {}) };
+                    response = fallback.steps.length
+                      ? `AI planning is unavailable right now. I matched ${fallback.steps.length} of the tasks you listed to directory tools without guessing missing steps.`
+                      : nearbyCategories.length
+                        ? `AI planning is unavailable right now and no directory tool matched "${text}". Try browsing ${nearbyCategories.join(" or ")}, or list the tasks separated by commas.`
+                        : "AI planning is unavailable right now. List the tasks you want to do, separated by commas, and I can match them to indexed tools.";
+                  }
                 }
+              } catch (error) {
+                if (request.signal.aborted) throw error;
+                output = explicitMode === "search" ? { query: text, results: [] } : { goal: text, title: "Request interrupted", totalMinutes: 0, steps: [] };
+                response = aiErrorMessage(error);
               }
               writer.write({ type: "tool-output-available", toolCallId, output });
               const id = crypto.randomUUID();
@@ -146,12 +162,12 @@ export const Route = createFileRoute("/api/ai-chat")({
               writer.write({ type: "finish", finishReason: "stop" });
             },
             onError: aiErrorMessage,
-          }) });
+          }).pipeThrough(ensureVisibleChatFinish()) });
         }
 
         let model;
         try {
-          model = createLovableAiGatewayProvider()("google/gemini-2.5-flash");
+          model = createLovableAiGatewayProvider()("google/gemini-3.5-flash-lite");
         } catch {
           return new Response("AI is not configured yet. The site owner needs to connect the AI service.", { status: 503 });
         }
@@ -210,11 +226,13 @@ ${modeHint}${memoryBlock}`;
             }),
             execute: async ({ query, limit }) => {
               const ranked = await rankTools(query, undefined, limit, undefined, "", request.signal);
+              const nearbyCategories = ranked.length ? [] : suggestNearbyCategories(query);
               return {
                 query,
                 results: ranked.map(({ i, tool: t, why }) => ({
                   i, name: t.name, url: t.url, domain: toolDomain(t.url), category: t.category, section: t.section, description: t.description ?? "", tags: t.tags ?? [], why,
                 })),
+                ...(nearbyCategories.length ? { nearbyCategories } : {}),
               };
             },
           }),
@@ -241,6 +259,8 @@ ${modeHint}${memoryBlock}`;
                 goal: roadmap.goal,
                 title: roadmap.title,
                 totalMinutes: roadmap.totalMinutes,
+                ...(roadmap.nearbyCategories?.length ? { nearbyCategories: roadmap.nearbyCategories } : {}),
+                ...(roadmap.omittedSteps ? { omittedSteps: roadmap.omittedSteps } : {}),
                 steps: roadmap.steps.map((s) => ({
                   i: s.i, name: s.name, url: s.url, domain: toolDomain(s.url), category: s.category, section: s.section, description: TOOLS[s.i]?.description ?? "", tags: TOOLS[s.i]?.tags ?? [],
                   action: s.action, output: s.output, why: s.why, estMinutes: s.estMinutes,
@@ -337,7 +357,7 @@ ${modeHint}${memoryBlock}`;
               ["search_tools", "build_roadmap", "browse_category", "compare_tools"].includes(toolName),
             );
             const toolFailed = last?.content.some(({ type }) => type === "tool-error");
-            if (stepNumber < 6 && !lookupComplete && !toolFailed) return;
+            if (stepNumber < 5 && !lookupComplete && !toolFailed) return;
             return {
               toolChoice: "none" as const,
               system: system + "\n\nFinish with the user-facing answer now. Use only completed tool results. If the lookup found no matches, say so and ask one useful question. If a tool failed, explain what could not be completed and use any available verified results.",

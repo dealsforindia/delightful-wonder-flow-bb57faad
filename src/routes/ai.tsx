@@ -98,13 +98,18 @@ function AiRoute() {
   }, [search.mode]);
 
   const memoryString = memory.join("\n- ");
+  const memoryPayload = memory.length ? `- ${memoryString}` : "";
+  const modeRef = useRef(mode);
+  const memoryRef = useRef(memoryPayload);
+  useEffect(() => { modeRef.current = mode; }, [mode]);
+  useEffect(() => { memoryRef.current = memoryPayload; }, [memoryPayload]);
   const transport = useMemo(
     () =>
       new DefaultChatTransport({
         api: "/api/ai-chat",
-        body: { mode, memory: memory.length ? `- ${memoryString}` : "" },
+        body: () => ({ mode: modeRef.current, memory: memoryRef.current }),
       }),
-    [mode, memoryString, memory.length],
+    [],
   );
 
   const { messages, sendMessage, status, error, setMessages, stop, regenerate, clearError } = useChat({
@@ -179,9 +184,11 @@ function AiRoute() {
           ? `Find the best free tools for: ${q}`
           : q;
     setFollowLatest(true);
-    void sendMessage({ text: prompt });
+    modeRef.current = mode;
+    memoryRef.current = memoryPayload;
+    void sendMessage({ text: prompt }, { body: { mode, memory: memoryPayload } });
     void navigate({ search: {} });
-  }, [search.q, search.mode, messages.length, sendMessage, navigate, mode, restored, busy]);
+  }, [search.q, search.mode, messages.length, sendMessage, navigate, mode, memoryPayload, restored, busy]);
 
   async function submit(e?: React.FormEvent) {
     e?.preventDefault();
@@ -191,7 +198,9 @@ function AiRoute() {
     setFollowLatest(true);
     clearError();
     setInput("");
-    await sendMessage({ text });
+    modeRef.current = mode;
+    memoryRef.current = memoryPayload;
+    await sendMessage({ text }, { body: { mode, memory: memoryPayload } });
     composerRef.current?.focus();
   }
 
@@ -241,7 +250,7 @@ function AiRoute() {
           <div className="flex items-center gap-2 shrink-0">
             {messages.length > 0 && !busy && !error && (
               <Button variant="ghost"
-                onClick={() => { setStopped(false); setFollowLatest(true); void regenerate(); }}
+                onClick={() => { setStopped(false); setFollowLatest(true); modeRef.current = mode; memoryRef.current = memoryPayload; void regenerate({ body: { mode, memory: memoryPayload } }); }}
                 title="Regenerate last answer"
                 aria-label="Regenerate last answer"
                 className="h-9 w-9 grid place-items-center rounded-lg border border-border text-muted-foreground hover:bg-accent"
@@ -302,7 +311,7 @@ function AiRoute() {
               <Button variant="ghost"
                 key={value}
                 type="button"
-                onClick={() => setMode(value)}
+                onClick={() => { modeRef.current = value; setMode(value); }}
                 aria-pressed={active}
                 disabled={busy}
                 title={hint}
@@ -353,8 +362,14 @@ function AiRoute() {
           {stopped && !busy && <p role="status" className="text-xs text-muted-foreground">Reply stopped. Completed results are kept.</p>}
 
           {error && (
-            <div role="alert" className="p-3 rounded-lg border border-destructive/40 bg-destructive/10 text-sm text-destructive">
-              {error.message || "Something went wrong"}
+            <div role="alert" className="p-3 rounded-lg border border-destructive/40 bg-destructive/10 text-sm text-destructive flex items-center justify-between gap-3 flex-wrap">
+              <span>{error.message || "Something went wrong"}</span>
+              <Button variant="outline" size="sm"
+                onClick={() => { setStopped(false); setFollowLatest(true); clearError(); modeRef.current = mode; memoryRef.current = memoryPayload; void regenerate({ body: { mode, memory: memoryPayload } }); }}
+                className="shrink-0 border-destructive/40 text-destructive hover:bg-destructive/15"
+              >
+                <RefreshCw className="h-3.5 w-3.5 mr-1.5" /> Retry
+              </Button>
             </div>
           )}
         </div>
@@ -531,9 +546,16 @@ function ToolResultCard({ name, output }: { name: string; output: any }) {
 
 type ToolRow = { i: number; name: string; url: string; category: string; section: string; why?: string };
 
-function SearchCard({ output }: { output: { query: string; results: ToolRow[] } }) {
-  const { results, query } = output;
-  if (!results?.length) return <div className="text-xs text-muted-foreground italic">No matches for "{query}".</div>;
+function SearchCard({ output }: { output: { query: string; results: ToolRow[]; nearbyCategories?: string[] } }) {
+  const { results, query, nearbyCategories } = output;
+  if (!results?.length) {
+    return (
+      <div className="text-xs text-muted-foreground italic">
+        No matching directory entries for "{query}".
+        {nearbyCategories?.length ? ` Nearby categories: ${nearbyCategories.join(", ")}.` : ""}
+      </div>
+    );
+  }
   return (
     <div className="rounded-xl border border-border overflow-hidden">
       <div className="px-3 py-2 text-[11px] uppercase tracking-widest text-muted-foreground bg-muted/60 inline-flex items-center gap-1.5">
@@ -568,13 +590,20 @@ function ToolRowLi({ r }: { r: ToolRow }) {
 
 function RoadmapCardView({ output }: {
   output: {
-    goal: string; title: string; totalMinutes: number;
+    goal: string; title: string; totalMinutes: number; nearbyCategories?: string[];
     steps: Array<{ i: number; name: string; url: string; category: string; section: string; action: string; output: string; why: string; estMinutes: number }>;
   };
 }) {
-  const { title, totalMinutes, steps, goal } = output;
+  const { title, totalMinutes, steps, goal, nearbyCategories } = output;
   const [completed, setCompleted] = useState<Set<number>>(new Set());
-  if (!steps?.length) return <p className="text-sm text-muted-foreground">No reliable roadmap found for this goal. Add a specific outcome or constraint.</p>;
+  if (!steps?.length) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        No reliable roadmap found for this goal. Add a specific outcome or constraint.
+        {nearbyCategories?.length ? ` Nearby categories: ${nearbyCategories.join(", ")}.` : ""}
+      </p>
+    );
+  }
   return (
     <div className="rounded-xl border border-border overflow-hidden">
       <div className="px-3 py-2 bg-muted/60 flex items-baseline justify-between gap-2 flex-wrap">

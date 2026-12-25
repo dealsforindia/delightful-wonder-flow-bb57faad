@@ -30,3 +30,17 @@ test("does not duplicate a real answer or mask an aborted stream", async () => {
 test("retains completed results and flags a length-limited explanation", async () => {
   assert.ok(deltas(await simulate([result, { ...finish, finishReason: "length" }])).join("").includes("cut short"));
 });
+test("no-tool empty finish sends a visible Retry message instead of silence", async () => {
+  const out = await simulate([finish]);
+  assert.match(deltas(out).join(""), /Retry/);
+  assert.deepEqual(out.at(-1), finish);
+});
+test("unexpected stream close without finish emits an early-end Retry notice", async () => {
+  const out = await simulate([result]);
+  assert.match(deltas(out).join(""), /ended early.*Retry/i);
+  assert.deepEqual(out.at(-1), { type: "finish", finishReason: "error" });
+});
+test("content-filter empty finish sends a visible message instead of silence", async () => {
+  const out = await simulate([{ type: "finish", finishReason: "content-filter" }]);
+  assert.match(deltas(out).join(""), /Retry/);
+});
