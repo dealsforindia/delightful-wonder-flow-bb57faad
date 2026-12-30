@@ -17,6 +17,7 @@ import { EVAL_CASES, type EvalCase } from "../src/lib/ai-eval-cases";
 import { buildIndexedFallback } from "../src/lib/ai-roadmap-fallback";
 import { buildRoadmap, rankTools, scoreTools } from "../src/lib/ai-tools.server";
 import { TOOLS } from "../src/lib/tools-data.server";
+import { buildGroundedNote } from "../src/lib/ai-notes";
 
 function redactSecrets(text: string): string {
   return text.replace(/AQ\.[A-Za-z0-9._-]+/g, "[REDACTED]").replace(/AIza[A-Za-z0-9_-]{20,}/g, "[REDACTED]");
@@ -97,8 +98,8 @@ async function runCase(c: EvalCase, mode: "offline" | "live"): Promise<CaseResul
       liveError = redactSecrets([liveError, `roadmap: ${error instanceof Error ? error.message : String(error)}`].filter(Boolean).join("; "));
     }
   } else {
-    const ranked = await rankTools(c.modePrompt, undefined, 3, undefined, "");
-    findResults = ranked.map((r) => ({ i: r.i, why: r.why }));
+    // Offline must never invoke a configured provider or spend model quota.
+    findResults = scoreTools(c.modePrompt, 3).map((i) => ({ i, why: buildGroundedNote(TOOLS[i]) }));
     const fb = buildIndexedFallback(c.roadmapTasks, TOOLS, scoreTools, { requireStepFit: true });
     roadmapSteps = fb.steps.map((s) => ({ i: s.i, action: s.action, why: s.why }));
     roadmapOmitted = fb.omitted ?? 0;
@@ -175,6 +176,7 @@ async function main() {
   const modeArg = args.find((a) => a.startsWith("--mode="))?.split("=")[1];
   const mode: "offline" | "live" = modeArg === "live" ? "live" : "offline";
   const saveName = args.find((a) => a.startsWith("--save="))?.split("=")[1];
+  const outputPath = args.find((a) => a.startsWith("--output="))?.slice("--output=".length);
   const compareName = args.find((a) => a.startsWith("--compare="))?.split("=")[1];
   const limitArg = Number(args.find((a) => a.startsWith("--limit="))?.split("=")[1] ?? "0");
   const delayMs = Number(args.find((a) => a.startsWith("--delay="))?.split("=")[1] ?? "0");
@@ -185,12 +187,22 @@ async function main() {
   }
 
   const cases = limitArg > 0 ? EVAL_CASES.slice(0, limitArg) : EVAL_CASES;
+  const out = outputPath ?? (saveName ? path.join(process.cwd(), "scripts", `.eval-${saveName}.json`) : undefined);
+  if (out && existsSync(out)) {
+    throw new Error(`Evaluation output already exists: ${out}. Use a new snapshot name.`);
+  }
   const results: CaseResult[] = [];
   for (let idx = 0; idx < cases.length; idx++) {
     const res = await runCase(cases[idx], mode);
     results.push(res);
+    // Preserve each outcome immediately, including partial runs.
+    if (out) writeFileSync(out, JSON.stringify({ mode, expectedCaseIds: cases.map(c => c.id), summary: summarize(results), results }, null, 2), { flag: idx === 0 ? "wx" : "w" });
     if (mode === "live") {
       process.stderr.write(`[${idx + 1}/${cases.length}] ${res.id} find:${res.findOnTopic ? "PASS" : "MISS"}(${res.findCount}) rm:${res.roadmapCount}${res.roadmapOmitted ? `(-${res.roadmapOmitted})` : ""}${res.liveError ? " ERR" : ""}\n`);
+      if (res.liveError && /quota|resource.exhausted|429|403|permission|api.key|billing|credit/i.test(res.liveError)) {
+        console.error("Live evaluation paused after a provider limit or access failure; remaining cases were not attempted.");
+        break;
+      }
       if (delayMs > 0 && idx < cases.length - 1) await new Promise((r) => setTimeout(r, delayMs));
     }
   }
@@ -210,9 +222,7 @@ async function main() {
     );
   }
 
-  if (saveName) {
-    const out = path.join(process.cwd(), "scripts", `.eval-${saveName}.json`);
-    writeFileSync(out, JSON.stringify({ mode, summary, results }, null, 2));
+  if (out) {
     console.log(`\nSaved snapshot to ${out}`);
   }
 

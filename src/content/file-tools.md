@@ -92,7 +92,7 @@
 * [Yazi](https://yazi-rs.github.io/) / [GitHub](https://github.com/sxyazi/yazi) or [superfile](https://superfile.dev/) / [GitHub](https://github.com/yorukot/superfile) - Terminal File Managers
 * [OneCommander](https://www.onecommander.com/) - File Manager
 * [FreeCommander](https://freecommander.com/) - File Manager
-* [⁠Rustyfiles](https://rustyfiles.com/) - File Manager / [GitHub](https://github.com/gelenmedya/rustyfiles)
+* [rustyfiles](https://rustyfiles.com/) - File Manager / [GitHub](https://github.com/gelenmedya/rustyfiles)
 * [Q-Dir](https://www.softwareok.com/?seite=Freeware/Q-Dir) - File Manager
 * [Explorer Tab Utility](https://github.com/w4po/ExplorerTabUtility) - File Manager
 * [⁠Arke](https://github.com/Koimsurai/Arke) - File Manager
@@ -114,10 +114,10 @@
 * [Orange](https://0-range.github.io/) - File Search Engine / [GitHub](https://github.com/naaive/orange)
 * [AnyTXT](https://anytxt.net/) - File Search Engine
 * [⁠Anything](https://github.com/prash-p/anything) - File Search Engine
-* [⁠Lertaro](https://github.com/Lertaro/Lertaro) - File Search Engine
+* [⁠Lertaro](https://lertaro.github.io/) - File Search Engine / [GitHub](https://github.com/Lertaro/Lertaro)
 * [WizFile](https://antibody-software.com/wizfile/) - File Search Engine
-* [AstroGrep](https://sourceforge.net/projects/astrogrep/), [grepWin](https://github.com/stefankueng/grepWin) or [dnGrep](https://dngrep.github.io/) - Windows GUI Grep Utilities
-* [fselect](https://github.com/jhspetersson/fselect) - SQL-like Search Engine
+* [AstroGrep](https://sourceforge.net/projects/astrogrep/), [grepWin](https://github.com/stefankueng/grepWin) or [dnGrep](https://dngrep.github.io/) / [GitHub](https://github.com/dnGrep/dnGrep) - Windows GUI Grep Utilities
+* [fselect](https://fselect.rocks/) - SQL-like Search Engine / [GitHub](https://github.com/jhspetersson/fselect)
 * [fd](https://github.com/sharkdp/fd) - User Friendly "find" Alternative
 * [sist2](https://github.com/sist2app/sist2) - Simple Incremental Search Tool
 
@@ -130,9 +130,9 @@
 * [age](https://github.com/FiloSottile/age) or [⁠rage](https://github.com/str4d/rage) - File Encryptor
 * [Picocrypt-NG](https://github.com/Picocrypt-NG/Picocrypt-NG) - File Encryptor
 * [gocryptfs](https://github.com/bailey27/cppcryptfs) - File Encryptor
-* [Kryptor](https://www.kryptor.co.uk/) - File Encryptor
+* [Kryptor](https://www.kryptor.co.uk/) - File Encryptor / [GitHub](https://github.com/samuel-lucas6/Kryptor)
 * [⁠VERNAM](https://vernam.app/) - File Encryptor / Web / [GitHub](https://github.com/LifetimeLabsDev/VERNAM)
-* [⁠AES-256-GCM](https://d9.codeberg.page/aes-256-gcm-file-encryption.html) - AES-256-GCM File Encryptor / Web
+* [⁠AES-256-GCM](https://d9.codeberg.page/aes-256-gcm-file-encryption.html) - AES-256-GCM File Encryptor / Web / [GitHub](https://codeberg.org/d9/aes-256-gcm-file-encryption)
 
 ***
 
@@ -450,7 +450,7 @@
 * [MrOwl](https://www.mrowl.com/) - 10GB / ~$16.67 (1TB Premium Plus)
 * [Koofr](https://koofr.eu/) - 10GB / Forever / ~$10 (1TB Suitcase)
 * [Blomp](https://www.blomp.com/) - 40GB / 1 Month / ~$1 for 10TB+
-* [Backblaze B2](https://www.backblaze.com/cloud-storage/) - 10GB / ~$6
+* [Backblaze B2](https://www.backblaze.com/cloud-storage/) - 10GB / ~$6 Per Month
 * [Cloudflare R2](https://www.cloudflare.com/products/r2/) - 10GB / Forever / ~$15
 * [FileLu](https://filelu.com/) - 1GB / Forever / ~$3.13 for 40TB / **[Expiry Warning](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/filelu-critical.md)**
 * [⁠Tresorit](https://tresorit.com/) - 3GB / Forever / 500 Per File / ~$6.94 (4TB Personal Pro)
@@ -460,11 +460,12 @@
 
 ## ▷ Cloud Managers
 
-* ⭐ **[Rclone](https://rclone.org/)** - Cloud Storage Manager / [Guide](https://rentry.co/simple-rclone-usage) / [GUI](https://github.com/liriliri/rem) / [Colab](https://colab.research.google.com/github/szyha/RcloneLabArchive/blob/master/RcloneLab.ipynb) / [Transfer Tool](https://github.com/TheCaduceus/Multi-Cloud-Transfer-Tool) / [Telegram](https://t.me/rclonexbot) / [GitHub](https://github.com/rclone/rclone)
+* ⭐ **[Rclone](https://rclone.org/)** - Cloud Storage Manager / [Guide](https://rentry.co/simple-rclone-usage) / [Colab](https://colab.research.google.com/github/szyha/RcloneLabArchive/blob/master/RcloneLab.ipynb) / [Transfer Tool](https://github.com/TheCaduceus/Multi-Cloud-Transfer-Tool) / [Telegram](https://t.me/rclonexbot) / [GitHub](https://github.com/rclone/rclone)
 * ⭐ **[gclone](https://github.com/dogbutcat/gclone)** - Cloud Storage Manager
 * ⭐ **[Air Explorer](https://airexplorer.net/en/)** - Cloud Storage Manager
 * ⭐ **[RaiDrive](https://www.raidrive.com/)** - Cloud Storage Manager
 * ⭐ **[Cyberduck](https://cyberduck.io/)** - Libre Server / Cloud Storage Browser / [GitHub](https://github.com/iterate-ch/cyberduck)
+* [⁠Rclone UI](https://github.com/rclone/rclone-ui), [⁠RClone Manager](https://github.com/Zarestia-Dev/rclone-manager) or [rem](https://github.com/liriliri/rem) - Rclone GUIs
 * [SpaceDrive](https://www.spacedrive.com/) - Cloud Storage Manager / [GitHub](https://github.com/spacedriveapp/spacedrive)
 * [OpenList](https://doc.oplist.org/) - Cloud Storage Manager / [GitHub](https://github.com/OpenListTeam/OpenList)
 * [MultCloud](https://www.multcloud.com/) - Cloud Storage Manager

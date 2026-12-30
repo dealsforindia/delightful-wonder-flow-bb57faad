@@ -1,0 +1,1206 @@
+{
+  "mode": "offline",
+  "expectedCaseIds": [
+    "jobs-resume-interview",
+    "jobs-remote-search",
+    "jobs-resume-builder",
+    "study-flashcards-exams",
+    "study-courses-data-science",
+    "study-papers-pdf",
+    "video-auto-subtitles",
+    "video-record-edit-vlog",
+    "video-compress-convert",
+    "audio-denoise-podcast",
+    "audio-tts-voiceover",
+    "audio-daw-master",
+    "image-bg-remove-nowm",
+    "image-upscale",
+    "image-logo-thumbnail",
+    "writing-grammar-proofread",
+    "writing-markdown-notes",
+    "writing-ocr-pdf",
+    "coding-editor-terminal",
+    "coding-host-deploy",
+    "coding-api-json",
+    "privacy-password-2fa",
+    "privacy-alias-adblock",
+    "privacy-encrypt-files",
+    "phone-android-foss",
+    "phone-ios-sideload",
+    "phone-android-automate",
+    "gaming-retro-emulators",
+    "gaming-minecraft-mods",
+    "gaming-browser-party",
+    "empty-quantum-unicorn",
+    "empty-prescription-glasses",
+    "empty-delaware-tax"
+  ],
+  "summary": {
+    "totalCases": 33,
+    "realCases": 30,
+    "findOnTopic": "30/30",
+    "findOnTopicNum": 30,
+    "roadmapStepsFit": "65/77",
+    "roadmapStepsFitNum": 65,
+    "roadmapAllFit": "21/30",
+    "emptyHonest": "3/3",
+    "noteIssueCases": 0,
+    "finished": "33/33"
+  },
+  "results": [
+    {
+      "id": "jobs-resume-interview",
+      "group": "jobs",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "RX Resume",
+        "Reverse Interview",
+        "Resume Matcher"
+      ],
+      "findTopCats": [
+        "Misc",
+        "Misc",
+        "Misc"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        104,
+        109,
+        104
+      ],
+      "sampleNote": "Resume, CV Builders. Listed under Misc (Resume / Portfolio). Directory badges: recommended, open source.",
+      "roadmapCount": 3,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "RX Resume",
+        "Hiring Without Whiteboards",
+        "Interview Warmup"
+      ],
+      "roadmapStepFits": [
+        true,
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "jobs-remote-search",
+      "group": "jobs",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Awesome Remote Jobs",
+        "⁠remote-jobs",
+        "Remote Jobs"
+      ],
+      "findTopCats": [
+        "Misc",
+        "Misc",
+        "Misc"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        85,
+        94,
+        12
+      ],
+      "sampleNote": "Remote Job Resources. Listed under Misc (Remote Jobs). Directory badges: open source.",
+      "roadmapCount": 3,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "Awesome Remote Jobs",
+        "RX Resume",
+        "Career Dreamer"
+      ],
+      "roadmapStepFits": [
+        true,
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "jobs-resume-builder",
+      "group": "jobs",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "RX Resume",
+        "Resume Matcher",
+        "⁠r/Resumes Wiki"
+      ],
+      "findTopCats": [
+        "Misc",
+        "Misc",
+        "Misc"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        104,
+        104,
+        65
+      ],
+      "sampleNote": "Resume, CV Builders. Listed under Misc (Resume / Portfolio). Directory badges: recommended, open source.",
+      "roadmapCount": 2,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "RX Resume",
+        "⁠r/Resumes Wiki"
+      ],
+      "roadmapStepFits": [
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "study-flashcards-exams",
+      "group": "study",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Papers.Xtreme",
+        "⁠Mojza",
+        "CatchaScience"
+      ],
+      "findTopCats": [
+        "Learning",
+        "Learning",
+        "Learning"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        65,
+        52,
+        64
+      ],
+      "sampleNote": "Test Revision Notes & Answers. Listed under Learning (Exam Prep).",
+      "roadmapCount": 2,
+      "roadmapOmitted": 1,
+      "roadmapNames": [
+        "Papers.Xtreme",
+        "Anki Cards"
+      ],
+      "roadmapStepFits": [
+        true,
+        false,
+        false
+      ],
+      "roadmapAllFit": false,
+      "roadmapFinished": true
+    },
+    {
+      "id": "study-courses-data-science",
+      "group": "study",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Scipy Lectures",
+        "Learn Python",
+        "Learn-Python"
+      ],
+      "findTopCats": [
+        "Learning",
+        "Learning",
+        "Learning"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        87,
+        72,
+        108
+      ],
+      "sampleNote": "Learn DataScience. Listed under Learning (Data Science). Directory badges: open source.",
+      "roadmapCount": 2,
+      "roadmapOmitted": 1,
+      "roadmapNames": [
+        "Course Busters",
+        "Learn Python"
+      ],
+      "roadmapStepFits": [
+        true,
+        true,
+        false
+      ],
+      "roadmapAllFit": false,
+      "roadmapFinished": true
+    },
+    {
+      "id": "study-papers-pdf",
+      "group": "study",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "PDF Download",
+        "Official TG Bot",
+        "Extension"
+      ],
+      "findTopCats": [
+        "Reading",
+        "Reading",
+        "Reading"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        163,
+        163,
+        163
+      ],
+      "sampleNote": "Official TG Bot, 2, Extension, DL Button, 2, PDF Download, Dumps, DOI Redirect. Listed under Reading (Academic Papers). Directory badges: recommended, open source.",
+      "roadmapCount": 2,
+      "roadmapOmitted": 1,
+      "roadmapNames": [
+        "Google Scholar",
+        "Zotero"
+      ],
+      "roadmapStepFits": [
+        true,
+        false,
+        false
+      ],
+      "roadmapAllFit": false,
+      "roadmapFinished": true
+    },
+    {
+      "id": "video-auto-subtitles",
+      "group": "video",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Movie-Subtitles",
+        "Subtitle Edit",
+        "Subtitle Workshop Classic"
+      ],
+      "findTopCats": [
+        "Video",
+        "Video",
+        "Video"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        110,
+        98,
+        98
+      ],
+      "sampleNote": "External Subtitle Extensions. Listed under Video (Subtitle Tools). Directory badges: recommended, open source.",
+      "roadmapCount": 2,
+      "roadmapOmitted": 1,
+      "roadmapNames": [
+        "Open Subtitles",
+        "Whisper"
+      ],
+      "roadmapStepFits": [
+        true,
+        true,
+        false
+      ],
+      "roadmapAllFit": false,
+      "roadmapFinished": true
+    },
+    {
+      "id": "video-record-edit-vlog",
+      "group": "video",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Google Screen Recorder",
+        "Eyecandy",
+        "OBS Studio"
+      ],
+      "findTopCats": [
+        "Video",
+        "Video",
+        "Video"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        43,
+        93,
+        105
+      ],
+      "sampleNote": "Web. Listed under Video (Screen Recording).",
+      "roadmapCount": 2,
+      "roadmapOmitted": 1,
+      "roadmapNames": [
+        "Google Screen Recorder",
+        "Eyecandy"
+      ],
+      "roadmapStepFits": [
+        true,
+        true,
+        false
+      ],
+      "roadmapAllFit": false,
+      "roadmapFinished": true
+    },
+    {
+      "id": "video-compress-convert",
+      "group": "video",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Inverse AI",
+        "Efficient Compression Tool",
+        "mkv-extract"
+      ],
+      "findTopCats": [
+        "Mobile",
+        "Files",
+        "Video"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        69,
+        104,
+        101
+      ],
+      "sampleNote": "Video Converter, Compressor. Listed under Mobile (Android Utilities).",
+      "roadmapCount": 2,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "Icaros",
+        "Compress Video Online"
+      ],
+      "roadmapStepFits": [
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "audio-denoise-podcast",
+      "group": "audio",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Audacity",
+        "Spotify Podcasts",
+        "myNoise"
+      ],
+      "findTopCats": [
+        "Audio",
+        "Audio",
+        "Mobile"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        178,
+        166,
+        86
+      ],
+      "sampleNote": "Audio editor. Noise Reduction reduces steady background hum, buzz, and hiss using a sample of the noise. Listed under Audio (Audio Editors / DAWs). Directory badges: open source.",
+      "roadmapCount": 2,
+      "roadmapOmitted": 1,
+      "roadmapNames": [
+        "Audacity",
+        "Awesome Music Production"
+      ],
+      "roadmapStepFits": [
+        true,
+        false,
+        false
+      ],
+      "roadmapAllFit": false,
+      "roadmapFinished": true
+    },
+    {
+      "id": "audio-tts-voiceover",
+      "group": "audio",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Audiblez",
+        "Ebook2Audiobook",
+        "ElevenReader"
+      ],
+      "findTopCats": [
+        "AI",
+        "AI",
+        "AI"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        104,
+        104,
+        104
+      ],
+      "sampleNote": "Convert Books, Documents to Audiobooks. Listed under AI (Text to Speech). Directory badges: open source.",
+      "roadmapCount": 3,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "Markdown Viewer",
+        "Awesome AI Sound",
+        "editor.audio"
+      ],
+      "roadmapStepFits": [
+        true,
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "audio-daw-master",
+      "group": "audio",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Awesome Music Production",
+        "Audacity",
+        "G-MEH"
+      ],
+      "findTopCats": [
+        "Audio",
+        "Audio",
+        "Audio"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        92,
+        178,
+        64
+      ],
+      "sampleNote": "Music Production Indexes. Listed under Audio (Audio Editing). Directory badges: open source.",
+      "roadmapCount": 3,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "⁠Beat Battle",
+        "Awesome Music Production",
+        "AFreeStudio"
+      ],
+      "roadmapStepFits": [
+        true,
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "image-bg-remove-nowm",
+      "group": "images",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Adobe Express Background Remover",
+        "Cutout",
+        "Rembg"
+      ],
+      "findTopCats": [
+        "Image",
+        "Image",
+        "Image"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        63,
+        94,
+        133
+      ],
+      "sampleNote": "Background Remover, Web. Listed under Image (Content Removers).",
+      "roadmapCount": 3,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "Background Remover",
+        "Pixlr",
+        "Bulk Image Compress"
+      ],
+      "roadmapStepFits": [
+        true,
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "image-upscale",
+      "group": "images",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "image-upscaling",
+        "Pixel Art Upscaler",
+        "OpenModelDB"
+      ],
+      "findTopCats": [
+        "Image",
+        "Image",
+        "Image"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        92,
+        104,
+        112
+      ],
+      "sampleNote": "Image Upscaling, Web. Listed under Image (Upscale / Restore). Directory badges: recommended.",
+      "roadmapCount": 2,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "image-upscaling",
+        "Bulk Image Compress"
+      ],
+      "roadmapStepFits": [
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "image-logo-thumbnail",
+      "group": "images",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Canva",
+        "lunacy",
+        "VistaCreate"
+      ],
+      "findTopCats": [
+        "Image",
+        "Image",
+        "Image"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        94,
+        68,
+        50
+      ],
+      "sampleNote": "Design App, Windows, macOS, Web, Hide Pro Elements, Invites. Listed under Image (Design Apps).",
+      "roadmapCount": 3,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "Font Squirrel",
+        "Dashboard Icons",
+        "Canva"
+      ],
+      "roadmapStepFits": [
+        true,
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "writing-grammar-proofread",
+      "group": "writing",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Writing Tools",
+        "DeepL Write",
+        "⁠Kagi Proofread"
+      ],
+      "findTopCats": [
+        "Writing",
+        "Writing",
+        "Writing"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        91,
+        42,
+        59
+      ],
+      "sampleNote": "Windows, macOS, Linux. Listed under Writing (Grammar Check). Directory badges: open source.",
+      "roadmapCount": 2,
+      "roadmapOmitted": 1,
+      "roadmapNames": [
+        "Write.as",
+        "⁠Kagi Proofread"
+      ],
+      "roadmapStepFits": [
+        true,
+        true,
+        false
+      ],
+      "roadmapAllFit": false,
+      "roadmapFinished": true
+    },
+    {
+      "id": "writing-markdown-notes",
+      "group": "writing",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Publish Notes",
+        "Note Sync",
+        "Markdown Guide"
+      ],
+      "findTopCats": [
+        "Writing",
+        "Writing",
+        "Writing"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        152,
+        152,
+        93
+      ],
+      "sampleNote": "Publish Notes, Note Sync, Web Clipper, Google Drive Sync, Guides, Forum. Listed under Writing (Note-Taking). Directory badges: recommended, open source.",
+      "roadmapCount": 2,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "MonsterWriter",
+        "SyncThing"
+      ],
+      "roadmapStepFits": [
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "writing-ocr-pdf",
+      "group": "writing",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Umi-OCR",
+        "GLM-OCR",
+        "OCR.SPACE"
+      ],
+      "findTopCats": [
+        "Image",
+        "Image",
+        "Image"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        101,
+        46,
+        46
+      ],
+      "sampleNote": "Windows, Linux, Alt Engines. Listed under Image (Image to Text / OCR). Directory badges: open source.",
+      "roadmapCount": 1,
+      "roadmapOmitted": 1,
+      "roadmapNames": [
+        "Umi-OCR"
+      ],
+      "roadmapStepFits": [
+        true,
+        false
+      ],
+      "roadmapAllFit": false,
+      "roadmapFinished": true
+    },
+    {
+      "id": "coding-editor-terminal",
+      "group": "coding",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Shell Cloud",
+        "VSCodium",
+        "Frontend"
+      ],
+      "findTopCats": [
+        "Code",
+        "Code",
+        "Video"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        72,
+        126,
+        93
+      ],
+      "sampleNote": "Google Cloud Shell Environment. Listed under Code (Cloud IDEs / Collab).",
+      "roadmapCount": 3,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "VSCodium",
+        "CLI",
+        "learn.sadgrl.online"
+      ],
+      "roadmapStepFits": [
+        true,
+        false,
+        true
+      ],
+      "roadmapAllFit": false,
+      "roadmapFinished": true
+    },
+    {
+      "id": "coding-host-deploy",
+      "group": "coding",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "cf-workers-telegram-bot",
+        "LLM-API-Key-Proxy",
+        "MC-Server-Banner-API"
+      ],
+      "findTopCats": [
+        "Code",
+        "AI",
+        "Gaming"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        86,
+        87,
+        90
+      ],
+      "sampleNote": "Serverless Telegram Bot. Listed under Code (API Tools). Directory badges: open source.",
+      "roadmapCount": 3,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "Awesome-Web-Hosting",
+        "cf-workers-telegram-bot",
+        "DB Browser"
+      ],
+      "roadmapStepFits": [
+        true,
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "coding-api-json",
+      "group": "coding",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "API List",
+        "Public API Lists",
+        "⁠NASA API"
+      ],
+      "findTopCats": [
+        "Code",
+        "Code",
+        "Code"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        74,
+        74,
+        46
+      ],
+      "sampleNote": "API Indexes. Listed under Code (API Tools). Directory badges: open source.",
+      "roadmapCount": 2,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "API List",
+        "⁠JSON Crack"
+      ],
+      "roadmapStepFits": [
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "privacy-password-2fa",
+      "group": "privacy",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "2FA Directory",
+        "2FAS",
+        "⁠Proton Authenticator"
+      ],
+      "findTopCats": [
+        "Privacy",
+        "Privacy",
+        "Privacy"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        109,
+        96,
+        97
+      ],
+      "sampleNote": "List of Sites with 2FA Support. Listed under Privacy (Password Privacy / 2FA). Directory badges: open source.",
+      "roadmapCount": 3,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "Bitwarden",
+        "2FA Directory",
+        "Have I Been Pwned?"
+      ],
+      "roadmapStepFits": [
+        true,
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "privacy-alias-adblock",
+      "group": "privacy",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "temp-mail.org",
+        "Discord Adblock",
+        "temp-mail.io"
+      ],
+      "findTopCats": [
+        "Internet",
+        "Privacy",
+        "Internet"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        83,
+        96,
+        91
+      ],
+      "sampleNote": "Forever, 2 Hours. Listed under Internet (Temp Mail). Directory badges: recommended.",
+      "roadmapCount": 3,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "temp-mail.org",
+        "Discord Adblock",
+        "Browser Privacy Guides"
+      ],
+      "roadmapStepFits": [
+        true,
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "privacy-encrypt-files",
+      "group": "privacy",
+      "expectEmpty": false,
+      "findCount": 1,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Kopia"
+      ],
+      "findTopCats": [
+        "Files"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        66
+      ],
+      "sampleNote": "Encrypted File Backup. Directory badges: recommended, open source.",
+      "roadmapCount": 2,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "DNSCrypt",
+        "Got Your Back"
+      ],
+      "roadmapStepFits": [
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "phone-android-foss",
+      "group": "phone",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Android FOSS",
+        "F-Droid",
+        "Neo Store"
+      ],
+      "findTopCats": [
+        "Mobile",
+        "Mobile",
+        "Mobile"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        101,
+        113,
+        119
+      ],
+      "sampleNote": "FOSS App Indexes. Listed under Mobile (FOSS APKs). Directory badges: open source. Platforms: Android.",
+      "roadmapCount": 2,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "Android FOSS",
+        "Automate"
+      ],
+      "roadmapStepFits": [
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "phone-ios-sideload",
+      "group": "phone",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Sideloading Guide",
+        "⁠WQ Files",
+        "Blatant's IPA Library"
+      ],
+      "findTopCats": [
+        "Mobile",
+        "Mobile",
+        "Mobile"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        105,
+        104,
+        85
+      ],
+      "sampleNote": "Sideloading Guides. Listed under Mobile (iOS Sideloading). Directory badges: recommended. Platforms: iOS.",
+      "roadmapCount": 2,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "Legacy-iOS-Kit",
+        "⁠WQ Files"
+      ],
+      "roadmapStepFits": [
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "phone-android-automate",
+      "group": "phone",
+      "expectEmpty": false,
+      "findCount": 2,
+      "findOnTopic": true,
+      "findTopNames": [
+        "r/macrodroid",
+        "Automate"
+      ],
+      "findTopCats": [
+        "Mobile",
+        "Mobile"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        91,
+        91
+      ],
+      "sampleNote": "Android Automation. Listed under Mobile (Android Utilities). Directory badges: recommended.",
+      "roadmapCount": 2,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "r/macrodroid",
+        "Adguard"
+      ],
+      "roadmapStepFits": [
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "gaming-retro-emulators",
+      "group": "gaming",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Retro eXo",
+        "Recommended Emulator Specs",
+        "Emulator BIOS Files"
+      ],
+      "findTopCats": [
+        "Gaming",
+        "Gaming",
+        "Gaming"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        69,
+        63,
+        92
+      ],
+      "sampleNote": "Abandonware, Retro PC Games, Torrents. Directory badges: recommended.",
+      "roadmapCount": 2,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "Retro eXo",
+        "ROM News"
+      ],
+      "roadmapStepFits": [
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "gaming-minecraft-mods",
+      "group": "gaming",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "CurseForge Modpacks",
+        "Modrinth Modpacks",
+        "Curseforge (Bedrock)"
+      ],
+      "findTopCats": [
+        "Gaming",
+        "Gaming",
+        "Gaming"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        69,
+        69,
+        65
+      ],
+      "sampleNote": "Minecraft Modpack Indexes. Listed under Gaming (Mod Packs / Indexes).",
+      "roadmapCount": 2,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "Heroic Games Launcher",
+        "CurseForge Modpacks"
+      ],
+      "roadmapStepFits": [
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "gaming-browser-party",
+      "group": "gaming",
+      "expectEmpty": false,
+      "findCount": 3,
+      "findOnTopic": true,
+      "findTopNames": [
+        "Browser Craft",
+        "Marble Blast Gold Web",
+        "Marble Blast Ultra"
+      ],
+      "findTopCats": [
+        "Gaming",
+        "Gaming",
+        "Gaming"
+      ],
+      "noteIssues": [],
+      "noteLengths": [
+        77,
+        102,
+        102
+      ],
+      "sampleNote": "Indie Browser Game Index, Tracker. Listed under Gaming (Indie Browser Games).",
+      "roadmapCount": 2,
+      "roadmapOmitted": 0,
+      "roadmapNames": [
+        "Browser Craft",
+        "Simple Voice Chat"
+      ],
+      "roadmapStepFits": [
+        true,
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "empty-quantum-unicorn",
+      "group": "empty",
+      "expectEmpty": true,
+      "findCount": 0,
+      "findOnTopic": true,
+      "findTopNames": [],
+      "findTopCats": [],
+      "noteIssues": [],
+      "noteLengths": [],
+      "roadmapCount": 0,
+      "roadmapOmitted": 2,
+      "roadmapNames": [],
+      "roadmapStepFits": [
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "empty-prescription-glasses",
+      "group": "empty",
+      "expectEmpty": true,
+      "findCount": 0,
+      "findOnTopic": true,
+      "findTopNames": [],
+      "findTopCats": [],
+      "noteIssues": [],
+      "noteLengths": [],
+      "roadmapCount": 0,
+      "roadmapOmitted": 2,
+      "roadmapNames": [],
+      "roadmapStepFits": [
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    },
+    {
+      "id": "empty-delaware-tax",
+      "group": "empty",
+      "expectEmpty": true,
+      "findCount": 0,
+      "findOnTopic": true,
+      "findTopNames": [],
+      "findTopCats": [],
+      "noteIssues": [],
+      "noteLengths": [],
+      "roadmapCount": 0,
+      "roadmapOmitted": 2,
+      "roadmapNames": [],
+      "roadmapStepFits": [
+        true
+      ],
+      "roadmapAllFit": true,
+      "roadmapFinished": true
+    }
+  ]
+}

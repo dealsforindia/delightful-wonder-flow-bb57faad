@@ -67,12 +67,16 @@
 
 * 🌐 **[⁠Delightful Libre Hosters](https://codeberg.org/jonatasbaldin/delightful-libre-hosters)** or [⁠Surge Indexes](https://cordoba.codeberg.page/surge/public-hosting.html) / [Source Code](https://codeberg.org/Cordoba/surge) - Indexes of FOSS Service Hosts
 * ⭐ **[Disroot](https://disroot.org/en/services)**
+* ⭐ **[adminForge](https://adminforge.de/#services)**
+* [⁠tchncs](https://tchncs.de/)
+* [⁠Ou0.cc](https://ou0.cc/)
+* [Framasoft](https://degooglisons-internet.org/)
+* [Private.coffee](https://private.coffee/services.html)
 * [Hoffnung für die Zukunft](https://hoffnungfuerdiezukunft.net/), [2](https://evilasswebsite.com/)
 * [⁠Radical Servers](https://help.riseup.net/en/security/resources/radical-servers)
 * [canine.tools](https://canine.tools/services)
 * [4d2](https://4d2.org/)
 * [bloat.cat](https://bloat.cat/)
-* [⁠tchncs](https://tchncs.de/)
 * [⁠NoLog](https://nolog.cz/en/)
 * [⁠systemli](https://www.systemli.org/en/service/)
 * [⁠woodpecker](https://woodpeckersnest.space/)
@@ -82,7 +86,6 @@
 * [⁠Privacy Redirect](https://privacyredirect.com/)
 * [⁠Nadeko](https://nadeko.net/)
 * [⁠Meowing](https://meowing.de/)
-* [adminForge](https://adminforge.de/#services) 
 
 ***
 
@@ -358,7 +361,7 @@
 * [⁠EntertainMe](https://www.entertainme.fun/) - Sports Calendars / Schedules
 * [Sofascore](https://www.sofascore.com/) or [⁠FlashScore](https://www.flashscore.com/) - Sport Scores, Standing & Schedules
 * [⁠Sports Reference](https://www.sports-reference.com/), [⁠Real Sports](https://www.realapp.com/) or [Opta Analyst](https://theanalyst.com/) - Sports Stats / Scores / Analytics
-* [⁠HideScore](https://hidescore.com/) - Spoiler-Free Sports Scores / Highlights
+* [⁠HideScore](https://hidescore.com/) - Spoiler-Free Sports Highlights / Ratings / Schedule
 * [⁠spotrac](https://www.spotrac.com/) - Sports Financial Database / Contracts
 * [The Number Wall](https://thenumberwall.com/) - Jersey Number Database
 * [⁠PROGRID](https://www.progrid.org/) - NFL Calendar / Schedule Chart
@@ -418,6 +421,7 @@
 * [⁠METAR-TAF](https://metar-taf.com/) - Airport Weather Tracking Tool
 * [Delay Compensation](https://www.shenouda.nl/airline/) - Flight Delay & Refund Compensation Calculator
 * [⁠ADSB.im](https://adsb.im/) - ADSB Tracking for Single Board Computers
+* [⁠SpottersGuide](https://www.spotterguide.net/) - Plane Spotting Guide / Community Images
 
 ***
 
@@ -427,7 +431,7 @@
 * 🌐 **[Soar](https://soaratlas.com/)**, [ArcGIS Living Atlas](https://livingatlas.arcgis.com/), [⁠WorldAtlas](https://www.worldatlas.com/) or [Cool Maps](https://coolmaps.esri.com/) - Atlases
 * 🌐 **[Maps and Geospatial Products](https://www.ncei.noaa.gov/maps-and-geospatial-products)** - All NCEI Maps
 * ⭐ **[nakarte](https://nakarte.me/)** - Multi-Map Aggregator
-* ⭐ **[⁠Institute for the Study of War](https://understandingwar.org/)**, **[CrisisWatch](https://www.crisisgroup.org/crisiswatch)**, [ACLED](https://acleddata.com/conflict-data), [Global Conflict Tracker](https://www.cfr.org/global-conflict-tracker), [LiveUAMap](https://liveuamap.com/), [⁠World-Monitor](https://world-monitor.com/), [⁠SitDeck](https://sitdeck.com/), [⁠Iran War Map](https://iranwarmap.com/), [⁠Conflictly](https://www.conflictly.app/) or [Israeli-Palestine Conflict](https://israelpalestine.liveuamap.com/) - Global Conflict Maps
+* ⭐ **[⁠Institute for the Study of War](https://understandingwar.org/)**, **[CrisisWatch](https://www.crisisgroup.org/crisiswatch)**, [ACLED](https://acleddata.com/conflict-data), [Global Conflict Tracker](https://www.cfr.org/global-conflict-tracker), [LiveUAMap](https://liveuamap.com/), [⁠World-Monitor](https://world-monitor.com/), [⁠SitDeck](https://sitdeck.com/), [⁠Conflictly](https://www.conflictly.app/) or [Israeli-Palestine Conflict](https://israelpalestine.liveuamap.com/) - Global Conflict Maps
 * [Maps.com](https://www.maps.com/) - Interesting / Educational Maps
 * [Terraink](https://terraink.app/) / [GitHub](https://github.com/yousifamanuel/terraink), [⁠CartoArt](https://carto-art.vercel.app/) or [Map to Poster](https://github.com/originalankur/maptoposter) - Map Poster / Art Generators
 * [FreeMapTools](https://www.freemaptools.com/) - Map Tools
@@ -472,7 +476,7 @@
 * ⭐ **[OpenStreetMap](https://www.openstreetmap.org/)** or [MapComplete](https://mapcomplete.org/) / [Source Code](https://source.mapcomplete.org/MapComplete/MapComplete/) - Open Community Maps
 * ⭐ **[StreetComplete](https://streetcomplete.app/)** - OpenStreetMap Surveyor App / Quests / [GitHub](https://github.com/streetcomplete/streetcomplete)
 * ⭐ **OpenStreetMap Tools** - [Resources](https://github.com/osmlab/awesome-openstreetmap) / [Features](https://github.com/deevroman/better-osm-org) / [Advanced Search](https://nominatim.openstreetmap.org/ui/search.html) / [Advanced Editor](https://level0.osmz.ru/) / [AI Editor](https://rapideditor.org/) / [⁠Opening Hours Validation](https://opening-hours.pages.dev/) / [Overpass API GUI](https://overpass-turbo.eu/)
-* [Waze](https://www.waze.com/) - Driving / Navigation Focused Map / [Editor](https://www.waze.com/en-US/editor)
+* [Waze](https://www.waze.com/) / [Editor](https://www.waze.com/en-US/editor) or [⁠Kite Maps](https://github.com/MatteoFX1/kite-maps) - Driving / Navigation Focused Maps
 * [GMaps WV](https://f-droid.org/packages/us.spotco.maps/) - Restricted Google Maps WebView Wrapper / [GitHub](https://github.com/woheller69/maps)
 * [CubeTrek](https://cubetrek.com/) - GPS Track Manager
 * [⁠GPS Visualizer](https://www.gpsvisualizer.com/) - Create Maps + Profiles from GPS Data
@@ -786,6 +790,7 @@
 * [You feel like shit.](https://philome.la/jace_harr/you-feel-like-shit-an-interactive-self-care-guide/play/index.html), [2](https://youfeellikeshit.com/) - Interactive Self-Care Guide
 * [deskspace](https://npckc.itch.io/deskspace) - Self-Care App
 * [Mindfulness Coach](https://mobile.va.gov/app/mindfulness-coach) - Mindfulness / Stress Reduction App
+* [⁠CCI Resources](https://cci.health.wa.gov.au/Resources/Overview) - Self-Help & Mental Health Sheets / Workbooks
 * [Coping Skills Masterlist](https://docs.google.com/document/d/1KI1kzj6Bjx_O3ggYXfgEuTtOsLiCW0V-JeWpTyX5OOU/) - Mental Health Coping Skills
 * [The FM Project](https://www.freemindfulness.org/download) - Guided Mindfulness Exercises
 * [Waking Up](https://app.wakingup.com/scholarship) - Sam Harris' Mindfulness Platform
@@ -1445,15 +1450,12 @@
 * ⭐ **[⁠HeyTools](https://heytools.app/)** - Text / PDF / Image / Code
 * ⭐ **[PineTools](https://pinetools.com/)** - Text / Multimedia / Colors / Code
 * [⁠Jellykit](https://jellykit.site/) - Image / Text / Code / PDF
-* [⁠Ou0.cc](https://ou0.cc/) - Text / Social Media / Code / Multimedia
 * [GoOnlineTools](https://goonlinetools.com/) - Text / Encode-Decode / Code / Random / Image
 * [⁠99Tools](https://99tools.net/) - Text / Encode-Decode / Code / Random / Image
 * [⁠Edge Tools](https://edgetools.io/) - Image / Text / PDF / Code
-* [Framasoft](https://degooglisons-internet.org/) - Text / Collaboration
 * [10015.io](https://10015.io/) - Text / Image / Code / Colors
 * [⁠ClipZeal](https://clipzeal.com/) - Video / Audio / Image / GIF
 * [ToolBox](https://footrue.com/) - Image / Text / Code / PDF
-* [Private.coffee](https://private.coffee/services.html) - Text / Code
 * [RandomTools](https://randomtools.io/) - Social Media / Text / Image / Code
 * [delphitools](https://delphi.tools/) - Social Media / Text / Image
 * [OmniTools](https://omnitools.app/) - Social Media / Text / Image / Code
@@ -1683,6 +1685,7 @@
 * [A.I. DUET](https://experiments.withgoogle.com/ai/ai-duet/view/) - AI Piano Duet
 * [Pianos.pub](https://pianos.pub/) - Find Public Pianos
 * [Pianoverse](https://pianoverse.net/) or [MultiplayerPiano](https://multiplayerpiano.com/) - Multiplayer Piano
+* [⁠Cremona](https://georgi.github.io/violin) - Browser Violin / [GitHub](https://github.com/georgi/violin)
 * [Viola the Bird](https://artsandculture.google.com/experiment/viola-the-bird/nAEJVwNkp-FnrQ?cp) - Browser Cello
 * [DJ Phonetic](https://djphonetic.brianfoo.com/) - Historical Speech Beatboxing
 * [bongo.cat](https://bongo.cat/) - Become Bongo Cat
@@ -1703,7 +1706,7 @@
 * [DJ3D](https://dj3d.io/) - Watch YouTube in Virtual World
 * [⁠Page Rage](https://page-rage.com/) - Destroy Any Web Page
 * [⁠weball](https://www.funwithcomputervision.com/weball/) - Web Page Katamari Damacy
-* [The ⁠Museum of All Things](https://may.as/moat/) / [GitHub](https://github.com/m4ym4y/museum-of-all-things) or [⁠The Endless Museum](https://theendlessmuseum.com/)- 3D Virtual Wikipedia Museums
+* [The ⁠Museum of All Things](https://may.as/moat/) / [GitHub](https://github.com/m4ym4y/museum-of-all-things), [⁠Wikilib](https://thewikilib.com/) or [⁠The Endless Museum](https://theendlessmuseum.com/) - 3D Virtual Wikipedia Museums / Libraries
 * [VentScape](https://www.ventscape.life/rage) or [PostSecretVoicemail](https://www.postsecretvoicemail.com/) - Speak into a Void
 * [AfterTheBeep](https://afterthebeep.tel/) - Public Voicemail
 * [1000 Seconds](https://mattround.com/usvsth3m/1000-seconds/) - Test of Patience
@@ -1834,7 +1837,6 @@
 * [Middle-Earth Map](https://middle-earth-interactive-map.web.app/) - Tolkien's Middle-Earth Map
 * [QuarterMaester](https://quartermaester.info/) - Game of Thrones Map
 * [⁠Resident Evil Timeline App](https://residenteviltimelineapp.com/) - Resident Evil Franchise Timeline
-* [⁠GomiTier](https://www.gomitier.tech/) - Create Custom Anime Tier Lists w/ AniList or Mal Account
 * [Pushing Pixels](https://www.pushing-pixels.org/fui/) - Imaginary UI from Movies
 * [⁠Celery Man](https://celeryman.fun/) - Tim & Eric Celery Man Desktop / Dance Sim / [GitHub](https://github.com/turtlesoupy/celeryman-os)
 * [⁠The Courage Computer](https://the-courage-computer.vercel.app/) - Courage Style Computer

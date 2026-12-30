@@ -15,6 +15,14 @@ const candidates = [
 const index = indexSearchTools(candidates);
 const rank = (query: string) => coverageRank(index, query, 10).map(x => x.i);
 
+test("a request for something for work finds job resources, not unrelated work names", () => {
+  const pool: Tool[] = [
+    { name: "Remote Jobs", category: "Misc", section: "Job Search", description: "Job board", url: "https://jobs.example" },
+    { name: "Public Work", category: "Learning", section: "Art Galleries", description: "Public domain images", url: "https://art.example" },
+  ];
+  assert.deepEqual(coverageRank(indexSearchTools(pool), "find something for work", 3).map(x => x.i), [0]);
+});
+
 test("requires capability coverage and does not pad with generic or companion results", () => {
   assert.deepEqual(rank("automatic subtitles for videos"), [1]);
   assert.deepEqual(rank("remove background from a photo"), [5]);

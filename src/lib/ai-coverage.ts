@@ -102,6 +102,7 @@ const root = (s: string) => {
 /** Rewrite common natural-language verb/object phrases into canonical concept strings. */
 function normalizePhrases(s: string): string {
   return s
+    .replace(/\b(?:find|need|want|looking for)(?: me)?\s+(?:something|anything|sites?|tools?)\s+for\s+work\b/gi, "job search")
     .replace(/\brecord\s+(?:my|your|the|a)?\s*screen\b/gi, "screen record")
     .replace(/\bterminal\s+emulators?\b/gi, "terminal shell")
     .replace(/\bremove\s+(?:the\s+|a\s+|my\s+|any\s+|steady\s+)?background\s+(?:noise|hum|hiss|sound)\b/gi, "noise removal")
